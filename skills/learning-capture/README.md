@@ -48,15 +48,15 @@ flowchart LR
 
 ## How to use it
 
-### Step 1. Copy the instructions
+### Step 1. Choose visual icons or plain text
 
-Open [SKILL.md](SKILL.md). Click the **Copy raw file** button near the top right of the file (two overlapping squares).
+Open [SKILL.md](SKILL.md) for headings with one small icon, or [the plain-text file](../../dist/plain/learning-capture/SKILL.md) for zero emojis. Click **Copy raw file** near the top right, or copy in one click on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/).
 
 ### Step 2. Give them to your AI tool
 
-[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini and ChatGPT.
+[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini, ChatGPT, and coding tools.
 
-In a hurry? Start a new chat, paste the instructions in as your first message and send it. Then carry on in the next message. This works in any AI tool.
+In a hurry? Start a new chat, paste the instructions in as your first message and send it. The tool says `"Ready."` and waits for your notes. This works in any AI tool.
 
 ### Step 3. Share your material
 
@@ -97,14 +97,14 @@ It had two quick text notes.
 >
 > **Theme 1: Ownership.**
 > - *Source says:* "Designers own semantics. Engineers own platforms. Squads ship changes if tests pass." (Maya Lin, Slide 4.)
-> - *My reaction:* Our mobile squad fears broken builds. We need snapshot tests before they will trust direct commits.
-> - *Gaps:* How does Maya's team handle name changes across legacy apps?
+> - *My takeaway:* `[My takeaway]` Our mobile squad fears broken builds. We need snapshot tests before they trust direct commits.
+> - *Open questions:* How does Maya's team handle name changes across legacy apps?
 >
 > **Theme 2: Live tests over static docs.**
-> - *Source says:* "Docs are a trap. The test suite is the living spec." (Maya Lin, audio at 0:32.)
-> - *My reaction:* We spend two days every month on wiki pages that nobody reads. Moving checks to git will save time.
+> - *Source says:* "Docs are a trap. Tests are the real spec." `[paraphrase]` (Maya Lin, audio at 0:32.)
+> - *My takeaway:* `[My takeaway]` We spend two days each month on wiki pages nobody reads. Moving checks to git saves time.
 >
-> **2. Mind map.**
+> **2. Concept map.**
 >
 > - **Tokens in production.**
 >   - **Ownership.**
@@ -119,23 +119,23 @@ It had two quick text notes.
 >
 > | Action item | Priority | Owner | Time appetite | Unblocks |
 > |---|---|---|---|---|
-> | Check token repo with Sarah | #1 (Start here) | You | 15 mins | Baseline review |
-> | Draft snapshot check plan for mobile | #2 | You | 1 hour | Squad trust |
-> | Archive old token wiki pages | #3 | Design Ops | 30 mins | Team clarity |
+> | Check token repo with Sarah | `#1 (Start here)` | You | 15 mins | Baseline review |
+> | Draft snapshot check plan for mobile | `#2` | You | 1 hour | Squad trust |
+> | Archive old token wiki pages | `#3` | Design Ops | 30 mins | Team clarity |
 >
-> **4. Gaps and unchecked claims.**
+> **4. Gaps and unverified claims.**
 >
-> - **Unchecked claim:** Slide 4 stated a "40% drop in review time". Run this through `claim-to-chart` to verify numbers before quoting it.
-> - **Audio gap:** The first 8 seconds had crowd noise. The question was partly inferred.
+> - **Unchecked claim:** Slide 4 stated a "40% drop in review time" `[unverified in source notes]`. Run this through `claim-to-chart` first.
+> - **Audio gap:** The first 8 seconds had crowd noise. The question was `[audio unclear]`.
 
 **What each part means:**
 
 | Part | What you see | Why it's there |
 |---|---|---|
-| Summary report | Main idea and themes, split into *Source says* and *My reaction*. | Keeps speaker quotes separate from your thoughts so you never mix them up. |
-| Mind map | A structured map from the main topic to branch points. | Gives you a clean visual overview of how the main ideas connect. |
-| Action list | Three sized next steps, with "#1 Start here" marked clearly. | Stops to-do list panic by giving you one small task to do right away. |
-| Gaps and unchecked claims | Low-quality media notes and unverified numbers flagged for review. | Protects you from repeating shaky claims or guessing at missing words. |
+| Summary report | Main idea and themes, split into *Source says* and *My takeaway*. | Keeps speaker quotes separate from your thoughts so you never mix them up. |
+| Concept map | A diagram or map from the main topic to branch points. | Gives you a clean visual overview of how the main ideas connect. |
+| Action list | At most three sized next steps, with `#1 (Start here)` marked. | Stops to-do list panic by giving you one small task to do right away. |
+| Gaps and unverified claims | Blocked media notes (`[unreadable in photo]`) and unverified numbers flagged. | Stops you repeating shaky claims or guessing missing words. |
 
 ## More examples
 
@@ -234,6 +234,13 @@ Ideas, not promises:
 - Direct export into common note apps like Obsidian, Notion or Apple Notes.
 
 ## Questions
+
+<details>
+<summary><b>Can I turn off the emojis?</b></summary>
+
+Yes. Copy [the plain-text file](../../dist/plain/learning-capture/SKILL.md) or switch to Plain text on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/). You can also type `"plain text"` in chat at any time.
+
+</details>
 
 <details>
 <summary><b>Which AI tools does it work with?</b></summary>

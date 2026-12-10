@@ -24,12 +24,11 @@ import unittest
 REPO = Path(__file__).resolve().parents[1]
 SKILLS_DIR = REPO / "skills"
 NOTES_DIR = REPO / "notes"
-STANDALONE_SKILLS = [
-    "claim-to-chart",
-    "design-system-from-notes",
-    "intent-mirror",
-    "learning-capture",
-]
+
+sys.path.insert(0, str(REPO / "tools"))
+import check_skills as checker
+
+STANDALONE_SKILLS = checker.discover_skills()
 
 BASE_REQUIRED_SECTIONS = [
     "## What it does",

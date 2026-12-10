@@ -1,84 +1,88 @@
 ---
 name: design-system-from-notes
-description: Lift a colour and type pairing off a real photo, slide or screenshot, label each value by confidence (measured, estimated or substitute), check WCAG contrast, and write a one-screen reusable design system (`design-system.md`) plus a sample specimen tile. Use for 'make it look like this', 'pull the colours and fonts from this slide', 'match this screenshot', 'turn this photo into a style guide', or when multiple visuals keep drifting apart.
+description: Use when lifting colours and typography from a photo, slide, screenshot, sketch, or mood words, or consolidating drifting slides into one visual system. Read SKILL.md for its confidence tags, AAA contrast nudging, specimen gate, and token contract.
 license: MIT
 metadata:
   author: KRichshed
-  version: "0.2.0"
+  version: "0.4.0"
   autonomy: "Level 1 Operator: suggests, never acts. You decide."
 ---
 
-# Design system from notes
+# Design System from Notes
 
-Turn one real visual reference into a mini design system so everything you make afterwards looks like it belongs together.
+Turn one real visual reference, rough sketch, or mood brief into a one-screen, contrast-checked mini design system so everything you make afterwards belongs together.
 
-## When to use
-- You have a photo, slide, screenshot or brand sheet and want new material to match it.
-- You're making several assets (carousel, charts, one-pagers) and they keep drifting apart.
+## Hard stops
 
-## Steps
-1. **Look at the source.** Name what you can actually see: background, text colour, one or two accent colours, heading font style, body font style, any repeated shapes or spacing habits.
-2. **Pick values, say how sure you are.** From a photo you can only estimate hex values and fonts. Mark each as *measured* (given by the user or a file), *estimated* (read off an image) or *substitute* (a free font close to the original). Never claim an exact match you can't verify.
-3. **Write the mini system.** Keep it to one screen:
-   - Colours: background, text, muted text, 1-2 accents, plus a "do not use" note
-   - Type: heading, body, sizes for small / medium / large
-   - Shape and spacing: corner radius, padding, grid, border style
-   - Voice of the visuals: three adjectives
-4. **Check legibility.** Text on every background pair needs enough contrast (aim for WCAG AA: 4.5:1 for body, 3:1 for large text). Fix the pair, not the rule.
-5. **Save it as a file** (`design-system.md` or tokens in your tool's format) and reference it at the top of every later task.
-6. **Apply, don't reinvent.** For each new asset, use only the saved values. If something is missing, add it to the system first, then use it.
+- **Label confidence honestly:** Tag every value `*measured*` (given by user or code file), `*estimated*` (sampled from an image), `*substitute*` (free font or contrast-tuned shade), or `*proposed*` (derived from mood words). Never claim an exact hex or font match from a photo.
+- **Tiered contrast floor:** Primary body and badge text on ground or card surface must meet **`>= 7:1` (AAA)**; muted captions and UI accents must meet **`>= 4.5:1` (AA)** (or `3:1` for large 24px+ display text only). When a sampled colour fails, **preserve its hue and warmth and nudge lightness** until it passes; show both the raw swatch and tuned hex. Fix the pair, never lower the rule.
+- **Contrast maths honesty:** Compute exact WCAG relative luminance ratios when code execution is available. In plain chat without code execution, mark ratios `*estimated contrast* (verify in a contrast checker)`.
+- **Specimen approval gate:** Stop after presenting the one-screen design system and one sample specimen tile. Wait for user confirmation before building multiple assets or full slide decks.
+- **Respect marks:** Lift colour, type feel, and spacing, never logos, artwork, or mascots.
+- **Display:** Heading icons are on by default (max 1 icon per `###` heading, zero emojis in body text). Switch to plain headings with zero emojis or arrow/tick symbols whenever the user asks for "plain text", "no emojis", or "screen reader".
+- **When pasted alone (no task input yet):** Reply only with: `"Ready. Share a photo, slide, screenshot, sketch, or three mood words, plus what you are making, and I will pull a one-screen design system to check. Heading icons are on for visual scanning; reply 'plain text' anytime to remove them."` Stay silent about setup whenever the user sends real input.
 
-## Output
+## Input routing
 
-Every run produces two clear deliverables:
+| Input received | Route |
+|---|---|
+| Crisp photo, slide, or screenshot | Extract tokens from the image (`*estimated*`), audit contrast, build 1 specimen tile |
+| Blurry, angled, or glare-lit photo | Note glare/angle in Source check, sample from clean unlit corner (`*estimated*`), ask for brand hexes if critical |
+| Hand-drawn notebook or whiteboard sketch | Separate ink strokes from paper ground; choose free system or open font `*substitute*`s |
+| Mood words or hexes only (or text-only AI tool) | Name visual north star, propose balanced tokens (`*proposed*` / `*measured*`), check contrast |
+| Multiple slides with drifting shades | Audit all slides, unify onto 1 primary ink + 1 to 2 accents, move retired hexes to `Do not use` |
 
-### 1. `design-system.md` (Token Specification)
-- **Source reference**: [Brief description of reference image, slide photo, or screenshot, plus lighting or glare notes]
-- **Voice of the visuals**: [Three adjectives describing the source feel, e.g. "warm, editorial, crisp"]
-- **Colours** (extracted from the user's source image):
-  | Role | Hex | Confidence | Notes |
-  | --- | --- | --- | --- |
-  | Ground / Paper | `[#HEX from source, e.g. #FBF7EC]` | `*measured*` or `*estimated*` | [Primary background role and feel] |
-  | Ink / Text | `[#HEX from source, e.g. #1C1D38]` | `*measured*` or `*estimated*` | [Primary heading and body text] |
-  | Accent / Focal | `[#HEX from source, e.g. #52CFDE]` | `*measured*` or `*estimated*` | [Single focal highlight] |
-  | Secondary / Outcome | `[#HEX from source, e.g. #D2EE63]` | `*measured*` or `*estimated*` | [Secondary accent or status badge] |
-  | Alert / Stop | `[#HEX from source, e.g. #9E0147]` | `*estimated*` or `*substitute*` | [High-contrast alert or error indicator] |
-  | Muted / Border | `[#HEX from source, e.g. #848499]` | `*estimated*` or `*substitute*` | [Borders, dividers, or offset layers] |
-- **Do not use**: [Banned colours or low-contrast pairings spotted in the source, e.g. white text on pale yellow or cyan]
-- **Contrast audit**:
-  | Foreground on Background | Ratio | Target | Status |
-  | --- | --- | --- | --- |
-  | `[Ink #HEX]` on `[Ground #HEX]` | `[X.X:1]` | >= 4.5:1 | Pass / Adjusted |
-  | `[Ink #HEX]` on `[Accent #HEX]` | `[X.X:1]` | >= 4.5:1 | Pass / Adjusted |
-  | `[Ink #HEX]` on `[Secondary #HEX]` | `[X.X:1]` | >= 4.5:1 | Pass / Adjusted |
-- **Typography hierarchy**:
-  - Heading font: `[Detected font or free *substitute*, e.g. Bricolage Grotesque or system sans-serif]`
-  - Body font: `[Detected font or free *substitute*, e.g. system sans-serif]`
-  - Monospace: `[Detected font or free *substitute*, e.g. JetBrains Mono]`
-  - Scale: Small (`14px`), Body (`18px`), Subheading (`24px`), Title (`36px`), Display (`56px`)
-- **Shapes & Spacing**:
-  - Corner radius: `[Observed radius from source, e.g. 0px crisp corners or 8px rounded]`
-  - Spacing scale: `8px`, `16px`, `24px`, `48px`
-  - Border & depth: `[Observed border width and shadow/offset style]`
+## Steps & output contract
 
-### 2. Sample specimen tile
-A single visual specimen preview demonstrating the extracted heading, body copy, colour chips, and high-contrast pairing for human approval before building full sets.
+1. **Inspect the source:** Name lighting, glare, surface texture, background, text, 1 to 2 accents, heading/body type feel, and shape habits. Derive every token from the user's input, and never fall back to unrelated preset palettes unless asked.
+2. **Nudge failing pairs:** Keep the source hue intact and darken ink or lighten ground until text pairs pass `>= 7:1` (body) and `>= 4.5:1` (muted/UI). Put unfixable combos in `Do not use`.
+3. **Keep the system to one screen** using neutral placeholders below, plus the **5 anti-bloat guardrails**:
+   - Point components to named token roles, not raw hexes.
+   - Never rely on colour alone for status (pair with icon or text label).
+   - Keep prose line length to `60 to 75ch` (`65ch` default).
+   - Respect `@media (prefers-reduced-motion: reduce)`.
+   - Use only the saved spacing scale (`4px` or `8px` steps).
 
-## Handoffs
+### 🔍 Source check
+- **Reference:** [Description of photo, slide, sketch, or mood words, plus glare or angle notes]
+- **Voice of the visuals:** [3 plain adjectives, e.g. calm, editorial, crisp]
 
-List your own destinations here so the extracted tokens can flow cleanly into production:
+### 🎯 Design system
+| Role | Hex | Confidence | Raw to tuned note |
+|---|---|---|---|
+| Ground / Background | `<#GROUND_HEX>` | `*measured* / *estimated* / *proposed*` | Primary canvas |
+| Card / Surface | `<#SURFACE_HEX>` | `*measured* / *estimated* / *proposed*` | Elevated block |
+| Primary Ink | `<#INK_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Body text (`>= 7:1` on ground & surface) |
+| Muted Ink / Border | `<#MUTED_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Captions (`>= 4.5:1`) & borders |
+| Primary Accent | `<#ACCENT_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Single focal highlight (bright accents stay fill-only under dark ink, never light text on paper) |
+| Status (Success / Alert) | `<#OK_HEX>` / `<#ALERT_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Paired with text or icon |
+
+- **Typography:** Heading `<Font or free substitute>`, Body `<Font or free substitute>`, Scale `14px / 18px / 24px / 36px / 56px` (or `rem` equivalents), Measure `65ch`.
+- **Shape & spacing:** Corner radius `<observed radius>`, Spacing scale `<e.g. 8px, 16px, 24px, 48px>`, Borders & depth `<observed style>`.
+
+### 📊 Contrast audit & specimen
+| Foreground on Background | Ratio | Target | Status |
+|---|---|---|---|
+| `<Ink>` on `<Ground>` & `<Surface>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 7:1` | Pass / Nudged |
+| `<Muted>` on `<Ground>` & `<Ink>` on `<Accent>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 4.5:1` | Pass / Nudged |
+| `<Status>` on `<Ground>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 4.5:1` | Pass / Nudged |
+
+Output **1 sample specimen tile** (structured Markdown card in plain chat; SVG/HTML preview only if asked) demonstrating heading, body copy, and accent contrast for human approval.
+
+### ⚠️ Do not use
+- [Low-contrast pairings spotted in source, retired drift hexes, or overused colours]
+
+### ➡️ Next step
+Ask: `"Does this sample feel right? Reply 'yes' to start making assets, 'yes + code' for tokens.json and :root CSS, or share exact hexes to swap."`
+*(Opt-in code export: only generate W3C DTCG `tokens.json` with `$value`/`$type`/`$description` and `:root` CSS including `prefers-reduced-motion: reduce` when requested.)*
+
+## Handoffs (edit to plug in your own)
 
 | Signal in design system output | Hand off to |
-| --- | --- |
-| Palette includes quantitative data tokens or chart requirements | `claim-to-chart` (for charting tokens and accessible data visuals) |
-| Slide notes also include talk takeaways or event recordings | `learning-capture` (for synthesising talk notes and action lists) |
-| Scope or target use for the design system is still fuzzy | `intent-mirror` (for clarifying the goal before building screens) |
-| Colour pairings need further contrast or screen-reader checks | Your accessibility and contrast checker |
-| Extracted design decisions need recording in a project log | Your project log or decision notes |
+|---|---|
+| Palette needs quantitative charts or verified stats | `claim-to-chart` |
+| Source slides also carry event notes to organise | `learning-capture` |
+| Scope or audience for the visuals is still fuzzy | `intent-mirror` |
+| Decisions ready to save in project notes | Your project log or design doc |
 
-If nothing fits, say so and provide the output directly. Never invent a destination to fill the line.
-
-## Guardrails
-- Don't copy someone else's logo, artwork or distinctive mascots. Take colour and type feel, not protected marks.
-- Ask the person to confirm the sample before building a large set.
-- If the source image is blurry or has odd lighting, say so and ask for a better one or a hex code.
+If nothing fits, work directly.

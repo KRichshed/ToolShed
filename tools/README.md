@@ -1,8 +1,15 @@
 # Verification Tools
 
-Automated checks that keep ToolShed's skills, SVG cards, and newcomer guides honest, readable, and accessible.
+Automated checks and builders that keep ToolShed's skills, plain-text variants, Workbench, SVG cards, and newcomer guides honest, readable, and accessible.
 
 ## Running the checks
+
+Build the plain-text skills (`dist/plain/`) and static Workbench (`site/index.html`):
+
+```bash
+python3 tools/build_dist.py
+python3 tools/build_dist.py --check
+```
 
 Run the main checker from the repository root:
 
@@ -16,9 +23,9 @@ Run the companion test suites:
 python3 -m unittest discover -s tools -p "test_*.py" -v
 ```
 
-## What `check_skills.py` checks
+## What `registry.yaml`, `build_dist.py`, and `check_skills.py` do
 
-1. **Skill frontmatter & boundaries:** Every `skills/*/SKILL.md` file has valid frontmatter, Level 1 Operator autonomy boundaries, and required sections.
-2. **Readability:** Every README, glossary, contributing guide, changelog, companion note, and doc in `docs/` measures at or below Flesch-Kincaid Grade 6.5.
-3. **KRichshed v2 design tokens & contrast:** Every SVG card and Mermaid diagram uses approved KRichshed v2 colours with text contrast at or above 4.5:1, `<title>` and `<desc>` tags, `role="img"`, and zero clipped text.
-4. **Honest labels & Australian spelling:** Every SVG card with sample numbers or quotes displays an `EXAMPLE` badge, uses Australian spelling, and contains zero banned words, zero personal paths, and zero unreleased role references.
+1. **Registry & parity (`tools/registry.yaml`):** Holds the canonical version, byte limits, icon lexicon, and drift-prevention rules synced across `SKILL.md`, `README.md`, `CHECKS.md`, and `notes/*.md`.
+2. **Generated variants (`tools/build_dist.py`):** Compiles deterministic zero-emoji builds under `dist/plain/` and embeds fresh JSON + SHA-256 manifest data into `site/index.html`.
+3. **Frontmatter, portability & boundaries:** Checks every `skills/*/SKILL.md` file has valid frontmatter, Level 1 Operator autonomy boundaries, `## Hard stops` within the first 1,500 bytes, `## Handoffs` last, total size at or below 8,000 bytes, and approved icon rules.
+4. **Readability, spelling, privacy & visuals:** Verifies READMEs, `CHECKS.md`, prompts, and companion notes sit at or below Flesch-Kincaid Grade 6.5, use Australian spelling, contain zero banned words or personal local paths/emails, and follow KRichshed v2 contrast (`>= 4.5:1`), `EXAMPLE` labelling, and SVG text bounds.

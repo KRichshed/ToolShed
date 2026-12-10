@@ -10,15 +10,16 @@ A **prompt** is the first step on the ladder:
 2. **Skill ([`skills/`](../skills/)):** When you repeat a prompt often, it grows into a reusable skill card (`SKILL.md`) so your AI tool follows the same rules every time.
 3. **Agent ([`agents/`](../agents/)):** Several skills working together across multiple steps.
 
-## Coming soon
+## Prompts ready now
 
-I am collecting and testing a library of plain-English prompts for people getting started with AI.
+- **[start-here.md](start-here.md):** A quick setup helper with three short questions. It asks if you want visual icons or plain text. It asks which AI tool you use. Then it picks your first skill.
 
 ## Where to start today
 
-While this folder is being prepared, you can use the skills that are ready right now:
+You can try the setup prompt above or jump straight into the four skills:
 
-- **Skills in the shed:** Visit [`skills/`](../skills/) to copy plain-English skills you can use today in Claude, ChatGPT, or Gemini.
-- **Companion stories:** Explore [`notes/`](../notes/) to read the build notes and worked examples behind each skill.
+- **Guided start:** Paste [`start-here.md`](start-here.md) into any AI chat tool. It helps you pick your first skill and style.
+- **Skills in the shed:** Open [`skills/`](../skills/) to copy plain-English skills. They work in Claude, ChatGPT, and Gemini.
+- **Companion stories:** Read [`notes/`](../notes/) for build stories and worked examples.
 
-Want to share a prompt that works well for you? Read [CONTRIBUTING.md](../CONTRIBUTING.md) to suggest an addition without needing Git commands.
+Want to share a good prompt? Read [CONTRIBUTING.md](../CONTRIBUTING.md) to share one without using Git commands.

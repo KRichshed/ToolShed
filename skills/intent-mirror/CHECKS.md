@@ -8,7 +8,7 @@ For each check, paste the message into your tool and compare what comes back.
 
 - **Given:** A voice note transcript mixing slides, quarterly figures, and feeding the cat.
 - **When:** You send the transcript to your AI tool.
-- **Then:** The tool returns a mirror under 200 words. It separates project goals from personal chores. It provides numbered choices with safe defaults. It pauses for your approval before doing any work.
+- **Then:** The tool returns a mirror under 200 words. It puts feeding the cat under Parked, not Goals. It gives numbered choices with safe defaults. It runs zero tool calls and waits for your go-ahead first.
 - **Status:** not run.
 
 ## Check 2: Messy input (overwhelmed user feeling stuck)

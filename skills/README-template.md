@@ -1,17 +1,19 @@
 # Skill page template
 
-Copy this into `skills/<skill-name>/README.md` and fill it in. Each skill folder has two files:
+Copy this into `skills/<skill-name>/README.md` and fill it in. Each skill folder has four main parts:
 
 - `README.md`: the page people read first. It tells them how to use the skill.
-- `SKILL.md`: the instructions they give their AI tool.
+- `SKILL.md`: the instructions they give their AI tool (target `<= 6,500` bytes, hard limit `8,000` bytes).
+- `CHECKS.md`: four written Given/When/Then test cases marked `not run` until executed.
+- `assets/example-*.svg`: one visual example card with an uppercase `EXAMPLE` label.
 
 ## Writing rules for every skill page
 
 - Write for someone who has never used an AI tool beyond chatting with it.
-- Short sentences. One idea each.
-- Explain any word a non-technical friend would ask about, or don't use it.
-- Use real examples from testing, showing what went in and what came back.
-- Every diagram gets an "In words" version underneath, and a title and description for screen readers.
+- Short sentences. One idea each (`FKGL <= 6.5`, `ASL <= 18.0`).
+- Use Australian spelling (`colour`, `organise`, `prioritise`, `summarise`, `behaviour`).
+- Every `SKILL.md` puts `## Hard stops` in the top 1,500 bytes, defines a 2-line Cold-Load Handshake when pasted alone, keeps emojis limited to the allowed heading icon lexicon, and places `## Handoffs` last.
+- Every diagram gets an `**In words:**` version underneath, plus `accTitle:` and `accDescr:` for screen readers.
 - Put long examples and questions in click-to-open sections so the page stays short.
 - Say plainly what it can't do yet.
 
@@ -44,17 +46,19 @@ Copy this into `skills/<skill-name>/README.md` and fill it in. Each skill folder
 
 **In words:** [The same diagram as two or three sentences.]
 
+![Visual preview of the skill output with EXAMPLE label](assets/example-card.svg)
+
 ## How to use it
 
-### Step 1. Copy the instructions
+### Step 1. Choose icons or plain text
 
-Open [SKILL.md](SKILL.md). Click the **Copy raw file** button near the top right of the file (two overlapping squares).
+Copy [SKILL.md](SKILL.md) for visual heading icons, or [the plain-text version](../../dist/plain/<skill-name>/SKILL.md) for zero emojis. You can also copy or download both in one click on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/).
 
 ### Step 2. Give them to your AI tool
 
-[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini and ChatGPT.
+[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini, ChatGPT, and coding tools.
 
-In a hurry? Start a new chat, paste the instructions in as your first message and send it. Then carry on in the next message. This works in any AI tool.
+In a hurry? Start a new chat, paste the instructions in as your first message and send it. The tool replies `"Ready."` and waits for your input.
 
 ### Step 3. [What to send it]
 
@@ -88,11 +92,15 @@ Ideas, not promises:
 
 [Click-to-open answers. Always include: Which AI tools does it work with? Does it send my information anywhere? Can I change it?]
 
+## Similar skills
+
+[Comparison table listing 3 or more external alternatives and how this skill differs.]
+
 ## What's in this folder
 
 | File | What it is |
 |---|---|
-| README.md | This page |
-| SKILL.md | The instructions you give your AI tool |
-| CHECKS.md | Written Given/When/Then test cases you can run yourself |
-| Notes | Why I built it and what changed |
+| [README.md](README.md) | This page |
+| [SKILL.md](SKILL.md) | The instructions you give your AI tool |
+| [CHECKS.md](CHECKS.md) | Written Given/When/Then test cases you can run yourself |
+| [Notes](../../notes/<skill-name>.md) | Why I built it and what changed |

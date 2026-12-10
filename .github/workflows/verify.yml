@@ -1,0 +1,43 @@
+name: Verify ToolShed Skills and Docs
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install --no-cache-dir pyyaml
+
+      - name: Check generated dist/plain and Workbench
+        run: python3 tools/build_dist.py --check
+
+      - name: Run skill, registry, spelling, and readability checks
+        run: python3 tools/check_skills.py --require-front-door --verbose
+
+      - name: Run unit test suites
+        run: python3 -m unittest discover -s tools -p "test_*.py" -v
+
+      - name: Smoke test installer script
+        run: |
+          bash -n skills/install-skills.sh
+          tmp_dir="$(mktemp -d)"
+          (cd "$tmp_dir" && bash "$GITHUB_WORKSPACE/skills/install-skills.sh" --tool all --plain)
+          test -f "$tmp_dir/.claude/skills/intent-mirror/SKILL.md"
+          test -f "$tmp_dir/.agents/skills/intent-mirror/SKILL.md"
+          rm -rf "$tmp_dir"

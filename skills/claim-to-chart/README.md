@@ -48,15 +48,15 @@ flowchart LR
 
 ## How to use it
 
-### Step 1. Copy the instructions
+### Step 1. Choose visual icons or plain text
 
-Open [SKILL.md](SKILL.md). Click the **Copy raw file** button near the top right of the file (two overlapping squares).
+Open [SKILL.md](SKILL.md) for headings with one small icon, or [the plain-text file](../../dist/plain/claim-to-chart/SKILL.md) for zero emojis. Click **Copy raw file** near the top right, or copy in one click on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/).
 
 ### Step 2. Give them to your AI tool
 
-[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini and ChatGPT.
+[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini, ChatGPT, and coding tools.
 
-In a hurry? Start a new chat, paste the instructions in as your first message and send it. Then carry on in the next message. This works in any AI tool.
+In a hurry? Start a new chat, paste the instructions in as your first message and send it. The tool says `"Ready."` and waits for your claim. This works in any AI tool.
 
 ### Step 3. Share the claim
 
@@ -102,7 +102,7 @@ Here is a worked layout example using sample numbers (made-up demo data). Someon
 | Product Craft Survey | 2025 | Survey of 850 product managers (made-up demo data) | 45% daily AI tool use | Adjacent (product) |
 | Knowledge Work Index | 2025 | Cross-industry survey (n=4,200, made-up demo data) | 24% daily AI tool use | Confirms baseline |
 
-> **📈 Chart details**
+> **📊 Chart details**
 >
 > - **Chart form**: Bar chart comparing baseline (24%), product teams (45%), and engineering teams (68%).
 > - **Colours**: Paper canvas (`#FBF7EC`), dark ink text (`#1C1D38`), pool blue bar (`#52CFDE`), and lime check badge (`#D2EE63`).
@@ -253,6 +253,13 @@ Ideas, not promises:
 - **Direct slide export:** Clean export options for presentation decks and social cards.
 
 ## Questions
+
+<details>
+<summary><b>Can I turn off the emojis?</b></summary>
+
+Yes. Copy [the plain-text file](../../dist/plain/claim-to-chart/SKILL.md) or switch to Plain text on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/). You can also type `"plain text"` in chat at any time.
+
+</details>
 
 <details>
 <summary><b>Which AI tools does it work with?</b></summary>

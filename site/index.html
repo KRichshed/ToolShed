@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem("rs-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#f2ecde" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1d38" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/Bitter-latin.woff2" as="font" type="font/woff2" fetchpriority="low" crossorigin>
+  <title>Skills · ToolShed · Kimberly Richards Evershed</title>
+  <!-- toolshed-manifest-sha256: 5e27cf2f5fca1916 -->
+  <style>
+    @font-face {
+      font-family: "Bitter";
+      src: url("./fonts/Bitter-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Bitter";
+      src: url("./fonts/Bitter-Italic-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Bitter Fallback";
+      src: local("Georgia");
+      font-weight: 100 500;
+      font-style: normal;
+      size-adjust: 103%;
+      ascent-override: 90.3%;
+      descent-override: 25.3%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: "Bitter Fallback";
+      src: local("Georgia Bold"), local("Georgia");
+      font-weight: 600 900;
+      font-style: normal;
+      size-adjust: 90.1%;
+      ascent-override: 103.2%;
+      descent-override: 28.8%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("./fonts/BricolageGrotesque-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Cedarville Cursive";
+      src: url("./fonts/CedarvilleCursive-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("./fonts/JetBrainsMono-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+      --oatmeal: #f2ecde;
+      --paper: #fbf7ec;
+      --indigo: #1c1d38;
+      --pool: #52cfde;
+      --lime: #d2ee63;
+      --persimmon: #ff8f5e;
+      --fog: #848499;
+      --hand-light: #b83800;
+      --quiet-light: #66667d;
+      --quiet-dark: #9a9aae;
+      --cmd-dark: #121329;
+
+      --ground: var(--oatmeal);
+      --ink: var(--indigo);
+      --handwriting: var(--hand-light);
+      --site-quiet-text: var(--quiet-light);
+      --cmd-bg: var(--indigo);
+
+      --font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+      --font-serif: "Bitter", "Bitter Fallback", Georgia, serif;
+      --font-hand: "Cedarville Cursive", cursive;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 48px;
+      --site-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --site-hover: 0.3s;
+
+      --site-statement: 600 clamp(40px, 5.4vw, 76px) / 1.06 var(--font-serif);
+      --site-statement-tracking: -0.02em;
+      --site-title: 700 clamp(26px, 2.8vw, 38px) / 1.1 var(--font-serif);
+      --site-title-tracking: -0.015em;
+      --site-aside: italic 400 clamp(22px, 2.2vw, 30px) / 1.2 var(--font-serif);
+      --site-dek: 400 clamp(18px, 1.45vw, 21px) / 1.5 var(--font-sans);
+      --site-body: 400 clamp(17px, 1.35vw, 19px) / 1.5 var(--font-sans);
+      --site-label: 600 14px / 1.2 var(--font-sans);
+      --site-hand: 400 clamp(26px, 2.4vw, 34px) / 1 var(--font-hand);
+      --site-machine: 400 14px / 1.55 var(--font-mono);
+      --site-footer: 400 12px / 1.5 var(--font-sans);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: var(--indigo);
+        --ink: var(--paper);
+        --handwriting: var(--persimmon);
+        --site-quiet-text: var(--quiet-dark);
+        --cmd-bg: var(--cmd-dark);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      --ground: var(--indigo);
+      --ink: var(--paper);
+      --handwriting: var(--persimmon);
+      --site-quiet-text: var(--quiet-dark);
+      --cmd-bg: var(--cmd-dark);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      --ground: var(--oatmeal);
+      --ink: var(--indigo);
+      --handwriting: var(--hand-light);
+      --site-quiet-text: var(--quiet-light);
+      --cmd-bg: var(--indigo);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --ground: light-dark(var(--oatmeal), var(--indigo));
+        --ink: light-dark(var(--indigo), var(--paper));
+        --handwriting: light-dark(var(--hand-light), var(--persimmon));
+        --site-quiet-text: light-dark(var(--quiet-light), var(--quiet-dark));
+        --cmd-bg: light-dark(var(--indigo), var(--cmd-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      accent-color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--ground);
+      color: var(--ink);
+      font: var(--site-body);
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: 0;
+      z-index: 60;
+      padding: 12px 16px;
+      background: var(--ink);
+      color: var(--ground);
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-120%);
+    }
+    .skip:focus { transform: none; }
+
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .ev {
+      min-height: calc(100dvh - 98px);
+      display: flex;
+      flex-direction: column;
+      padding: 20px clamp(16px, 5vw, 80px) 0;
+    }
+
+    /* Masthead */
+    .ev-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px 24px;
+    }
+    .who {
+      display: flex;
+      flex-direction: column;
+    }
+    .kicker {
+      margin: 0;
+      font: var(--site-label);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .who .kicker {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .who .kicker:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+    .role {
+      margin: -8px 0 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .ev-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin: 0 -8px;
+    }
+    .ev-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 8px;
+      color: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      text-underline-offset: 0.25em;
+    }
+    .ev-nav a:hover {
+      background: var(--lime);
+      color: var(--indigo);
+    }
+    .ev-nav a[aria-current="page"] {
+      background: var(--ink);
+      color: var(--ground);
+      text-decoration: none;
+    }
+
+    /* Main container */
+    .pg {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      outline: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 24px 56px;
+      padding: clamp(32px, 6.5vh, 80px) 0 clamp(32px, 5.5vh, 64px);
+    }
+    .hero-t {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .label {
+      margin: 0;
+      font: var(--site-label);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .stmt {
+      margin: 0;
+      max-width: 17ch;
+      font: var(--site-statement);
+      letter-spacing: var(--site-statement-tracking);
+      text-wrap: balance;
+    }
+    .dek {
+      margin: 0;
+      max-width: 44ch;
+      font: var(--site-dek);
+      text-wrap: pretty;
+    }
+    .hand-note {
+      margin: -4px 0 0;
+      font: var(--site-hand);
+      letter-spacing: -0.035em;
+      color: var(--handwriting);
+      transform: rotate(-3deg);
+      transform-origin: 0 50%;
+      width: fit-content;
+    }
+
+    /* Venn nod (ME + AI circles) */
+    .nod {
+      width: 100%;
+      max-width: 420px;
+      justify-self: end;
+      user-select: none;
+    }
+    .nod svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .nod .c-me, .nod .c-ai {
+      transition: transform var(--site-hover) var(--site-ease);
+    }
+    .nod.is-leaning .c-me {
+      transform: translateX(18px);
+    }
+    .nod.is-leaning .c-ai {
+      transform: translateX(-18px);
+    }
+
+    /* Shelves separated by 1px ink rules */
+    .shelf {
+      padding: clamp(28px, 4vw, 44px) 0;
+      border-top: 1px solid var(--ink);
+    }
+    .shelf-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      margin-bottom: 20px;
+    }
+
+    /* Quiet underlined link/button (.tuck) */
+    .tuck {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 4px 2px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      font: 500 16px / 1.3 var(--font-sans);
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+    .tuck:hover {
+      background: var(--pool);
+      color: var(--indigo);
+    }
+    .tuck:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* E13 Reading style choice pills (ink on ground when chosen, never pool alone) */
+    .choice-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .choice-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-height: 44px;
+      padding: 14px 18px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s var(--site-ease), color 0.15s var(--site-ease);
+    }
+    .choice-pill:hover {
+      background: var(--lime);
+      color: var(--indigo);
+    }
+    .choice-pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--ground);
+    }
+    .choice-pill strong {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .choice-pill span {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    /* Ruled preview strip */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 16px 32px;
+      padding: 16px 0 4px;
+      border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    }
+    .preview-label {
+      font: var(--site-label);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .preview-sample {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .preview-spoken {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    /* Ruled index rows (no cards, no dots, no box shadows) */
+    .index {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+    .index > li {
+      border-bottom: 1px solid var(--ink);
+    }
+    .index > li:last-child {
+      border-bottom: 0;
+    }
+    .row-pick {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 10px 48px;
+      align-items: baseline;
+      width: 100%;
+      padding: 24px 0 26px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .row-title {
+      display: inline;
+      font: var(--site-title);
+      letter-spacing: var(--site-title-tracking);
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+      transition: background-size var(--site-hover) var(--site-ease);
+    }
+    .row-pick:hover .row-title,
+    .row-pick:focus-visible .row-title,
+    .row-pick[aria-pressed="true"] .row-title {
+      background-size: 100% 2px;
+    }
+    .row-arrow {
+      display: inline-block;
+      margin-left: 0.25em;
+      font-family: var(--font-sans);
+      font-size: 0.65em;
+      font-weight: 700;
+      vertical-align: 0.12em;
+      transition: translate var(--site-hover) var(--site-ease);
+    }
+    .row-pick:hover .row-arrow,
+    .row-pick:focus-visible .row-arrow {
+      translate: 4px 0;
+    }
+    .row-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .row-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font: var(--site-label);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .row-chosen {
+      display: none;
+      padding: 2px 7px;
+      background: var(--ink);
+      color: var(--ground);
+      font-weight: 700;
+    }
+    .row-pick[aria-pressed="true"] .row-chosen {
+      display: inline-block;
+    }
+    .row-desc {
+      font: var(--site-body);
+      text-wrap: pretty;
+    }
+
+    /* Output section */
+    .selected-title {
+      margin: 14px 0 8px;
+      font: var(--site-title);
+      letter-spacing: var(--site-title-tracking);
+    }
+    .selected-summary {
+      margin: 0 0 22px;
+      max-width: 58ch;
+      font: var(--site-dek);
+      text-wrap: pretty;
+    }
+
+    /* KRichshed v2 buttons: pool offset shadow belongs to primary buttons only */
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 20px;
+      margin: 0 0 12px;
+      padding-right: 8px;
+    }
+    .kr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      max-width: calc(100% - 8px);
+      padding: 12px 20px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font: 700 17px / 1.2 var(--font-sans);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 8px 8px 0 var(--pool);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+    }
+    .kr-btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 6px 6px 0 var(--pool);
+    }
+    .kr-btn:active {
+      transform: translate(8px, 8px);
+      box-shadow: 0 0 0 var(--pool);
+    }
+    .kr-btn--quiet {
+      box-shadow: 8px 8px 0 var(--fog);
+    }
+    .kr-btn--quiet:hover {
+      box-shadow: 6px 6px 0 var(--fog);
+    }
+    .kr-btn--quiet:active {
+      box-shadow: 0 0 0 var(--fog);
+    }
+    .kr-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .status-note {
+      min-height: 28px;
+      margin: 8px 0 14px;
+      font: 700 15px / 1.4 var(--font-sans);
+    }
+    .status-note.is-err {
+      display: inline-block;
+      padding: 6px 10px;
+      background: var(--persimmon);
+      color: var(--indigo);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .machine-box {
+      width: 100%;
+      max-width: 100%;
+      min-height: 220px;
+      padding: 14px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font: var(--site-machine);
+      resize: vertical;
+    }
+
+    .cli-box {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    }
+    .cli-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 8px 0;
+    }
+    .cli-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin: 14px 0;
+    }
+    .cli-row label {
+      font-weight: 700;
+    }
+    .cli-row select {
+      min-height: 48px;
+      max-width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font: 400 16px / 1.3 var(--font-sans);
+    }
+    code.cmd {
+      display: block;
+      max-width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--ink);
+      background: var(--cmd-bg);
+      color: var(--paper);
+      font: var(--site-machine);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    code.cmd .tok {
+      display: inline-block;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    /* Closing aside */
+    .aside {
+      margin: 44px 0 0;
+      max-width: 32ch;
+      font: var(--site-aside);
+      text-wrap: pretty;
+    }
+
+    /* Elsewhere row */
+    .else {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 24px;
+      width: 100%;
+      max-width: 1080px;
+      margin: 72px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid currentColor;
+    }
+    .else .kicker {
+      margin: 0;
+    }
+    .else ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .else a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      text-underline-offset: 0.25em;
+    }
+    .else a:hover {
+      background: var(--lime);
+      color: var(--indigo);
+    }
+    .go-out {
+      display: inline-block;
+      margin-left: 0.2em;
+      font-size: 0.7em;
+      vertical-align: 0.35em;
+    }
+
+    /* Acknowledgement of Country footer */
+    .ack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 2px 12px;
+      margin: 40px 0 0;
+      padding: 40px 16px 20px;
+      text-align: center;
+    }
+    .ack .kicker {
+      color: var(--site-quiet-text);
+      font-size: 12px;
+    }
+    .ack-t {
+      margin: 0;
+      font: var(--site-footer);
+      color: var(--site-quiet-text);
+      text-wrap: balance;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .nod {
+        order: -1;
+        max-width: 240px;
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .row-pick {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nod .c-me, .nod .c-ai, .choice-pill, .row-title, .row-arrow, .kr-btn {
+        transition: none;
+      }
+      .nod.is-leaning .c-me, .nod.is-leaning .c-ai, .row-pick:hover .row-arrow, .row-pick:focus-visible .row-arrow {
+        transform: none;
+        translate: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the page</a>
+  <div class="ev">
+    <header class="ev-head">
+      <div class="who">
+        <a class="kicker" href="https://richshed.com/?done">Kimberly Richards Evershed</a>
+        <p class="role">Operations and ways of working. Getting things done.</p>
+      </div>
+      <nav class="ev-nav" aria-label="Main">
+        <a href="https://richshed.com/stuff/" aria-current="page">Making</a>
+        <a href="https://richshed.com/work/">Work</a>
+        <a href="https://richshed.com/about/">About</a>
+        <a href="https://richshed.com/contact/">Say hello</a>
+      </nav>
+    </header>
+
+    <main class="pg" id="content" tabindex="-1">
+      <section class="hero">
+        <div class="hero-t">
+          <h1 class="label">Skills</h1>
+          <p class="stmt">Plain-English skills for any AI tool.</p>
+          <p class="dek">You ramble. It has a go at what you meant, then waits for your OK. Copy one straight into Claude, ChatGPT, Google Gemini, or a coding tool.</p>
+          <p class="hand-note" aria-hidden="true">no account needed</p>
+        </div>
+        <div class="nod" id="nod" aria-hidden="true">
+          <svg viewBox="0 0 440 240" width="440" height="240" aria-hidden="true">
+            <g class="c-me">
+              <circle cx="152" cy="120" r="96" fill="#52cfde" fill-opacity="0.92" stroke="var(--ink)" stroke-width="2.5" />
+              <text x="128" y="127" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="22" font-weight="800" fill="#1c1d38">ME</text>
+            </g>
+            <g class="c-ai">
+              <circle cx="288" cy="120" r="96" fill="#ff8f5e" fill-opacity="0.86" stroke="var(--ink)" stroke-width="2.5" />
+              <text x="312" y="127" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="22" font-weight="800" fill="#1c1d38">AI</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="shelf" aria-labelledby="style-h">
+        <div class="shelf-head">
+          <h2 class="label" id="style-h">Reading style</h2>
+          <button type="button" class="tuck" id="theme-toggle">Show dark</button>
+        </div>
+        <div class="choice-group">
+          <button type="button" class="choice-pill" id="mode-icons" aria-pressed="true">
+            <strong>Visual icons</strong>
+            <span>One small icon per heading helps some brains scan fast.</span>
+          </button>
+          <button type="button" class="choice-pill" id="mode-plain" aria-pressed="false">
+            <strong>Plain text headings</strong>
+            <span>Zero emojis and zero arrow symbols. Built for screen readers.</span>
+          </button>
+        </div>
+        <div class="preview-strip" aria-live="polite">
+          <div>
+            <div class="preview-label">On screen</div>
+            <p class="preview-sample" id="preview-visual"></p>
+          </div>
+          <div>
+            <div class="preview-label">Screen reader reads</div>
+            <p class="preview-spoken" id="preview-spoken"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf" aria-labelledby="pick-h">
+        <h2 class="label" id="pick-h">Pick one</h2>
+        <ul class="index" id="skill-grid" role="list"></ul>
+      </section>
+
+      <section class="shelf" aria-labelledby="copy-h">
+        <h2 class="label" id="copy-h">Copy or download</h2>
+        <h3 class="selected-title" id="selected-name">Intent mirror</h3>
+        <p class="selected-summary" id="selected-summary"></p>
+        <div class="btns">
+          <button type="button" class="kr-btn" id="copy-skill-btn">Copy skill instructions</button>
+          <a class="kr-btn kr-btn--quiet" id="download-zip-link" href="#">Download .zip for Claude / ChatGPT</a>
+        </div>
+        <p><button type="button" class="tuck" id="copy-sample-btn">Copy a sample messy input to test with</button></p>
+        <p class="status-note" id="copy-status" role="status" aria-live="polite"></p>
+
+        <label class="field-label" for="skill-source">Ready to paste</label>
+        <textarea id="skill-source" class="machine-box" readonly spellcheck="false"></textarea>
+
+        <details class="cli-box">
+          <summary>Using a coding tool? (Claude Code, Codex, Antigravity, Gemini CLI, Cursor, OpenCode)</summary>
+          <div class="cli-row">
+            <label for="cli-tool">Tool</label>
+            <select id="cli-tool">
+              <option value="claude">Claude Code (.claude/skills)</option>
+              <option value="agents">Universal / Codex / Antigravity (.agents/skills)</option>
+              <option value="gemini">Gemini CLI (.gemini/skills)</option>
+              <option value="cursor">Cursor (.cursor/skills)</option>
+              <option value="opencode">OpenCode (.opencode/skills)</option>
+              <option value="all">All common folders (.claude + .agents)</option>
+            </select>
+            <button type="button" class="kr-btn kr-btn--quiet" id="copy-cli-btn">Copy command</button>
+          </div>
+          <code class="cmd" id="cli-cmd"></code>
+        </details>
+      </section>
+
+      <p class="aside">Plain English. Honest limits. Your hands stay on the wheel.</p>
+    </main>
+
+    <nav class="else" aria-labelledby="else-h">
+      <h2 class="kicker" id="else-h">Elsewhere</h2>
+      <ul role="list">
+        <li>
+          <a href="https://www.linkedin.com/in/krichshed" target="_blank" rel="noopener noreferrer">LinkedIn<span class="go-out" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+        </li>
+        <li>
+          <a href="https://github.com/KRichshed/ToolShed" target="_blank" rel="noopener noreferrer">ToolShed on GitHub<span class="go-out" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+        </li>
+        <li>
+          <a href="https://krichshed.substack.com/" target="_blank" rel="noopener noreferrer">The Log on Substack<span class="go-out" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/krichshed/" target="_blank" rel="noopener noreferrer">Instagram<span class="go-out" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <footer class="ack" aria-labelledby="ack-h">
+    <h2 class="kicker" id="ack-h">Acknowledgement of Country</h2>
+    <p class="ack-t">
+      I make this site on Gadigal Country, of the Eora Nation. I pay my respects to Elders past
+      and present, and to all Aboriginal and Torres Strait Islander people who visit.
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var PAYLOADS = {"claim-to-chart": {"title": "Claim to chart", "tag": "Check a stat first", "when": "When you heard a statistic and want proof before charting", "summary": "Checks where a statistic came from, gives an honest verdict, then builds an accessible chart.", "preview_icon": "🔍 Claim card", "preview_plain": "Claim card", "preview_sr_icon": "Heading level 3: magnifying glass Claim card", "preview_sr_plain": "Heading level 3: Claim card", "icons": "---\nname: claim-to-chart\ndescription: Use when verifying a cited statistic, quote, or survey figure from a talk, article, or post, or charting user-supplied figures with honest limits. Read SKILL.md for its primary-source verdict rubric, no-chart stop rule, and accessible chart contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Claim to Chart\n\nVerify first, then visualise. A tidy chart of an unverified number is worse than no chart.\n\n## Hard stops\n\n- **Never invent evidence:** Never fabricate a statistic, study, sample size, quote, or URL. `Not found` is a valid, useful verdict.\n- **No chart on `Not found`:** If no primary source turns up, stop and **do not draw a chart**. Return a Claim card naming where the trail ended and one small way to measure the claim directly.\n- **Offline or paywall fallback:** Public verification requires web search. If web search is off or a primary paper sits behind a paywall, never verify from memory. Mark `Unverified (search unavailable)` or `Paywalled`, state what you could not check, and ask the user to paste the source or enable search.\n- **Smart pre-chart pause:** After showing the Claim card and Evidence table, pause and ask for one-line confirmation before drawing the chart whenever the verdict is `Adjusted` or `Disputed` (or scope shifted). Proceed straight to the chart on cleanly `Confirmed` single-source stats or user-supplied verified tables.\n- **Level 1 Operator:** Keep original wording, verified figures, and caveats side by side. Never strip limits to make a chart look cleaner.\n- **Display:** Heading icons are on by default (max 1 icon per `###` heading, zero emojis in body text). Switch to plain headings with zero emojis or arrow/tick symbols whenever the user asks for \"plain text\", \"no emojis\", or \"screen reader\".\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Paste the statistic or claim (and where you heard it), or your own numbers, and I will check the source before charting. Heading icons are on for visual scanning; reply 'plain text' anytime to remove them.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| Input & tool state | Path |\n|---|---|\n| Public claim + web search on | Trace primary source -> Verdict + Evidence table -> Pause if Adjusted/Disputed; chart if Confirmed; stop if Not found |\n| Public claim + search off or paywalled | Mark `Unverified (search unavailable)` or `Paywalled` -> Claim card + pause (no chart) |\n| User-supplied dataset or survey table | Check totals, denominators, and units first -> Chart directly with visible sample & method caveats |\n\n## Steps & output contract\n\n1. **Capture the claim verbatim:** Record who said it, where, year, exact figure, and what it was said to show. Do not paraphrase yet.\n2. **Trace to the primary source:** Locate the original study, dataset, or official report (not a blog or summary repeating it). Record authors, year, sample size, method, and exact figure.\n3. **Assign an honest verdict:**\n   - **Confirmed:** primary source matches the claim and scope.\n   - **Adjusted:** real data, but the figure, definition, or scope differs (state the exact difference).\n   - **Disputed:** credible primary sources disagree (name both sides and the range).\n   - **Not found:** no primary source exists after tracing references (stop and do not chart).\n4. **Look sideways:** Find 2 to 4 adjacent studies on the same question, including studies that cut against the claim. Record year, sample size, region, and method.\n5. **Confirm message (if needed):** For `Adjusted` or `Disputed` verdicts, summarise the one-sentence takeaway in plain English and ask: `\"Plot this verified framing? (yes / adjust)\"`.\n6. **Build one accessible visual + raw table:**\n   - **Shape & limits:** Pick the simplest form: horizontal bar (comparisons), line or slope (trends), side-by-side or range bar (Disputed). Cap at **7 bars or series**. Never draw 3D charts, dual-axis lines, or pie charts with more than 3 slices.\n   - **Contrast & colour safety:** Ensure text contrast is **`>= 7:1`** against background, test series colours for colour-blind distinguishability, and never rely on colour alone (add direct data labels). Use the user's palette if provided; otherwise default to warm paper `#FBF7EC`, dark indigo `#1C1D38`, focal pool `#52CFDE`, comparison lime `#D2EE63`, and alert berry `#9E0147`.\n   - **Output format:** Emit **one** visual format your tool renders cleanly: a clean SVG (with `<title>`, `<desc>`, direct labels, units, source, year, and caveat on canvas) OR an accessible Mermaid block (`accTitle:`, `accDescr:`, `#1C1D38` ink, followed immediately by `**In words:**`), PLUS the raw-numbers Markdown table and finding-first alt text.\n\n### 🔍 Claim card\n- **Original claim:** `\"[Exact quote]\"` ([Speaker / Context / Year])\n- **Verdict:** Confirmed / Adjusted / Disputed / Not found / Unverified (search unavailable) / Paywalled\n- **Primary source:** [Authors / Organisation], *[Title]*, [Year], [URL or DOI] (or 'None found' + where the trail ended)\n- **What the source actually found:** [1 to 2 plain sentences with exact figure and scope]\n\n### 📊 Evidence table\n| Source / Study | Year | Sample / Method | Finding | Agreement |\n|---|---|---|---|---|\n*(Omit this table when verdict is `Not found`, `Unverified (search unavailable)`, or `Paywalled`.)*\n\n### 📊 Chart & raw data\n- **Visual** (SVG or Mermaid with `accTitle`, `accDescr`, `**In words:**`) + **Raw table** + **Alt text** (states the finding, comparison, and source) + **One-line caveat** (directly below chart). *(Omit this section when verdict is `Not found`, `Unverified (search unavailable)`, or `Paywalled`; instead give a one-line direct measurement idea in the Claim card.)*\n\n### ⚠️ What could not be verified\n- [Missing raw data, paywalled methods, or unverified sub-samples]\n\n### ➡️ Next step\n[Confirm chart framing, verify a related claim, or export to a matching palette]\n\n## Handoffs (edit to plug in your own)\n\n| Signal in verified claim | Hand off to |\n|---|---|\n| Chart must match an existing slide or brand palette | `design-system-from-notes` |\n| Verified claim joins broader talk takeaways | `learning-capture` |\n| Audience or core argument is still unclear | `intent-mirror` |\n| Verified fact belongs in a decision log | Your project log or notes |\n\nIf nothing fits, work directly.\n", "plain": "---\nname: claim-to-chart\ndescription: Use when verifying a cited statistic, quote, or survey figure from a talk, article, or post, or charting user-supplied figures with honest limits. Read SKILL.md for its primary-source verdict rubric, no-chart stop rule, and accessible chart contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Claim to Chart\n\nVerify first, then visualise. A tidy chart of an unverified number is worse than no chart.\n\n## Hard stops\n\n- **Never invent evidence:** Never fabricate a statistic, study, sample size, quote, or URL. `Not found` is a valid, useful verdict.\n- **No chart on `Not found`:** If no primary source turns up, stop and **do not draw a chart**. Return a Claim card naming where the trail ended and one small way to measure the claim directly.\n- **Offline or paywall fallback:** Public verification requires web search. If web search is off or a primary paper sits behind a paywall, never verify from memory. Mark `Unverified (search unavailable)` or `Paywalled`, state what you could not check, and ask the user to paste the source or enable search.\n- **Smart pre-chart pause:** After showing the Claim card and Evidence table, pause and ask for one-line confirmation before drawing the chart whenever the verdict is `Adjusted` or `Disputed` (or scope shifted). Proceed straight to the chart on cleanly `Confirmed` single-source stats or user-supplied verified tables.\n- **Level 1 Operator:** Keep original wording, verified figures, and caveats side by side. Never strip limits to make a chart look cleaner.\n- **Display:** Plain text headings only. Use zero emojis and zero Unicode arrow or tick symbols in prose (Mermaid ASCII syntax like --> is fine).\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Paste the statistic or claim (and where you heard it), or your own numbers, and I will check the source before charting.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| Input & tool state | Path |\n|---|---|\n| Public claim + web search on | Trace primary source -> Verdict + Evidence table -> Pause if Adjusted/Disputed; chart if Confirmed; stop if Not found |\n| Public claim + search off or paywalled | Mark `Unverified (search unavailable)` or `Paywalled` -> Claim card + pause (no chart) |\n| User-supplied dataset or survey table | Check totals, denominators, and units first -> Chart directly with visible sample & method caveats |\n\n## Steps & output contract\n\n1. **Capture the claim verbatim:** Record who said it, where, year, exact figure, and what it was said to show. Do not paraphrase yet.\n2. **Trace to the primary source:** Locate the original study, dataset, or official report (not a blog or summary repeating it). Record authors, year, sample size, method, and exact figure.\n3. **Assign an honest verdict:**\n   - **Confirmed:** primary source matches the claim and scope.\n   - **Adjusted:** real data, but the figure, definition, or scope differs (state the exact difference).\n   - **Disputed:** credible primary sources disagree (name both sides and the range).\n   - **Not found:** no primary source exists after tracing references (stop and do not chart).\n4. **Look sideways:** Find 2 to 4 adjacent studies on the same question, including studies that cut against the claim. Record year, sample size, region, and method.\n5. **Confirm message (if needed):** For `Adjusted` or `Disputed` verdicts, summarise the one-sentence takeaway in plain English and ask: `\"Plot this verified framing? (yes / adjust)\"`.\n6. **Build one accessible visual + raw table:**\n   - **Shape & limits:** Pick the simplest form: horizontal bar (comparisons), line or slope (trends), side-by-side or range bar (Disputed). Cap at **7 bars or series**. Never draw 3D charts, dual-axis lines, or pie charts with more than 3 slices.\n   - **Contrast & colour safety:** Ensure text contrast is **`>= 7:1`** against background, test series colours for colour-blind distinguishability, and never rely on colour alone (add direct data labels). Use the user's palette if provided; otherwise default to warm paper `#FBF7EC`, dark indigo `#1C1D38`, focal pool `#52CFDE`, comparison lime `#D2EE63`, and alert berry `#9E0147`.\n   - **Output format:** Emit **one** visual format your tool renders cleanly: a clean SVG (with `<title>`, `<desc>`, direct labels, units, source, year, and caveat on canvas) OR an accessible Mermaid block (`accTitle:`, `accDescr:`, `#1C1D38` ink, followed immediately by `**In words:**`), PLUS the raw-numbers Markdown table and finding-first alt text.\n\n### Claim card\n- **Original claim:** `\"[Exact quote]\"` ([Speaker / Context / Year])\n- **Verdict:** Confirmed / Adjusted / Disputed / Not found / Unverified (search unavailable) / Paywalled\n- **Primary source:** [Authors / Organisation], *[Title]*, [Year], [URL or DOI] (or 'None found' + where the trail ended)\n- **What the source actually found:** [1 to 2 plain sentences with exact figure and scope]\n\n### Evidence table\n| Source / Study | Year | Sample / Method | Finding | Agreement |\n|---|---|---|---|---|\n*(Omit this table when verdict is `Not found`, `Unverified (search unavailable)`, or `Paywalled`.)*\n\n### Chart & raw data\n- **Visual** (SVG or Mermaid with `accTitle`, `accDescr`, `**In words:**`) + **Raw table** + **Alt text** (states the finding, comparison, and source) + **One-line caveat** (directly below chart). *(Omit this section when verdict is `Not found`, `Unverified (search unavailable)`, or `Paywalled`; instead give a one-line direct measurement idea in the Claim card.)*\n\n### What could not be verified\n- [Missing raw data, paywalled methods, or unverified sub-samples]\n\n### Next step\n[Confirm chart framing, verify a related claim, or export to a matching palette]\n\n## Handoffs (edit to plug in your own)\n\n| Signal in verified claim | Hand off to |\n|---|---|\n| Chart must match an existing slide or brand palette | `design-system-from-notes` |\n| Verified claim joins broader talk takeaways | `learning-capture` |\n| Audience or core argument is still unclear | `intent-mirror` |\n| Verified fact belongs in a decision log | Your project log or notes |\n\nIf nothing fits, work directly.\n", "sample": "A speaker on a panel said: '84% of website redesigns fail within six months.' Can you check where that number came from and make a chart if it holds up?", "is_prompt": false}, "design-system-from-notes": {"title": "Design system from notes", "tag": "Match colours and fonts", "when": "When you want new visuals to match one slide, photo, or mood", "summary": "Pulls colours and fonts from a photo, slide, or mood words into a 7:1 contrast-checked system.", "preview_icon": "🎯 Design system", "preview_plain": "Design system", "preview_sr_icon": "Heading level 3: bullseye Design system", "preview_sr_plain": "Heading level 3: Design system", "icons": "---\nname: design-system-from-notes\ndescription: Use when lifting colours and typography from a photo, slide, screenshot, sketch, or mood words, or consolidating drifting slides into one visual system. Read SKILL.md for its confidence tags, AAA contrast nudging, specimen gate, and token contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Design System from Notes\n\nTurn one real visual reference, rough sketch, or mood brief into a one-screen, contrast-checked mini design system so everything you make afterwards belongs together.\n\n## Hard stops\n\n- **Label confidence honestly:** Tag every value `*measured*` (given by user or code file), `*estimated*` (sampled from an image), `*substitute*` (free font or contrast-tuned shade), or `*proposed*` (derived from mood words). Never claim an exact hex or font match from a photo.\n- **Tiered contrast floor:** Primary body and badge text on ground or card surface must meet **`>= 7:1` (AAA)**; muted captions and UI accents must meet **`>= 4.5:1` (AA)** (or `3:1` for large 24px+ display text only). When a sampled colour fails, **preserve its hue and warmth and nudge lightness** until it passes; show both the raw swatch and tuned hex. Fix the pair, never lower the rule.\n- **Contrast maths honesty:** Compute exact WCAG relative luminance ratios when code execution is available. In plain chat without code execution, mark ratios `*estimated contrast* (verify in a contrast checker)`.\n- **Specimen approval gate:** Stop after presenting the one-screen design system and one sample specimen tile. Wait for user confirmation before building multiple assets or full slide decks.\n- **Respect marks:** Lift colour, type feel, and spacing, never logos, artwork, or mascots.\n- **Display:** Heading icons are on by default (max 1 icon per `###` heading, zero emojis in body text). Switch to plain headings with zero emojis or arrow/tick symbols whenever the user asks for \"plain text\", \"no emojis\", or \"screen reader\".\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Share a photo, slide, screenshot, sketch, or three mood words, plus what you are making, and I will pull a one-screen design system to check. Heading icons are on for visual scanning; reply 'plain text' anytime to remove them.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| Input received | Route |\n|---|---|\n| Crisp photo, slide, or screenshot | Extract tokens from the image (`*estimated*`), audit contrast, build 1 specimen tile |\n| Blurry, angled, or glare-lit photo | Note glare/angle in Source check, sample from clean unlit corner (`*estimated*`), ask for brand hexes if critical |\n| Hand-drawn notebook or whiteboard sketch | Separate ink strokes from paper ground; choose free system or open font `*substitute*`s |\n| Mood words or hexes only (or text-only AI tool) | Name visual north star, propose balanced tokens (`*proposed*` / `*measured*`), check contrast |\n| Multiple slides with drifting shades | Audit all slides, unify onto 1 primary ink + 1 to 2 accents, move retired hexes to `Do not use` |\n\n## Steps & output contract\n\n1. **Inspect the source:** Name lighting, glare, surface texture, background, text, 1 to 2 accents, heading/body type feel, and shape habits. Derive every token from the user's input, and never fall back to unrelated preset palettes unless asked.\n2. **Nudge failing pairs:** Keep the source hue intact and darken ink or lighten ground until text pairs pass `>= 7:1` (body) and `>= 4.5:1` (muted/UI). Put unfixable combos in `Do not use`.\n3. **Keep the system to one screen** using neutral placeholders below, plus the **5 anti-bloat guardrails**:\n   - Point components to named token roles, not raw hexes.\n   - Never rely on colour alone for status (pair with icon or text label).\n   - Keep prose line length to `60 to 75ch` (`65ch` default).\n   - Respect `@media (prefers-reduced-motion: reduce)`.\n   - Use only the saved spacing scale (`4px` or `8px` steps).\n\n### 🔍 Source check\n- **Reference:** [Description of photo, slide, sketch, or mood words, plus glare or angle notes]\n- **Voice of the visuals:** [3 plain adjectives, e.g. calm, editorial, crisp]\n\n### 🎯 Design system\n| Role | Hex | Confidence | Raw to tuned note |\n|---|---|---|---|\n| Ground / Background | `<#GROUND_HEX>` | `*measured* / *estimated* / *proposed*` | Primary canvas |\n| Card / Surface | `<#SURFACE_HEX>` | `*measured* / *estimated* / *proposed*` | Elevated block |\n| Primary Ink | `<#INK_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Body text (`>= 7:1` on ground & surface) |\n| Muted Ink / Border | `<#MUTED_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Captions (`>= 4.5:1`) & borders |\n| Primary Accent | `<#ACCENT_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Single focal highlight (bright accents stay fill-only under dark ink, never light text on paper) |\n| Status (Success / Alert) | `<#OK_HEX>` / `<#ALERT_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Paired with text or icon |\n\n- **Typography:** Heading `<Font or free substitute>`, Body `<Font or free substitute>`, Scale `14px / 18px / 24px / 36px / 56px` (or `rem` equivalents), Measure `65ch`.\n- **Shape & spacing:** Corner radius `<observed radius>`, Spacing scale `<e.g. 8px, 16px, 24px, 48px>`, Borders & depth `<observed style>`.\n\n### 📊 Contrast audit & specimen\n| Foreground on Background | Ratio | Target | Status |\n|---|---|---|---|\n| `<Ink>` on `<Ground>` & `<Surface>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 7:1` | Pass / Nudged |\n| `<Muted>` on `<Ground>` & `<Ink>` on `<Accent>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 4.5:1` | Pass / Nudged |\n| `<Status>` on `<Ground>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 4.5:1` | Pass / Nudged |\n\nOutput **1 sample specimen tile** (structured Markdown card in plain chat; SVG/HTML preview only if asked) demonstrating heading, body copy, and accent contrast for human approval.\n\n### ⚠️ Do not use\n- [Low-contrast pairings spotted in source, retired drift hexes, or overused colours]\n\n### ➡️ Next step\nAsk: `\"Does this sample feel right? Reply 'yes' to start making assets, 'yes + code' for tokens.json and :root CSS, or share exact hexes to swap.\"`\n*(Opt-in code export: only generate W3C DTCG `tokens.json` with `$value`/`$type`/`$description` and `:root` CSS including `prefers-reduced-motion: reduce` when requested.)*\n\n## Handoffs (edit to plug in your own)\n\n| Signal in design system output | Hand off to |\n|---|---|\n| Palette needs quantitative charts or verified stats | `claim-to-chart` |\n| Source slides also carry event notes to organise | `learning-capture` |\n| Scope or audience for the visuals is still fuzzy | `intent-mirror` |\n| Decisions ready to save in project notes | Your project log or design doc |\n\nIf nothing fits, work directly.\n", "plain": "---\nname: design-system-from-notes\ndescription: Use when lifting colours and typography from a photo, slide, screenshot, sketch, or mood words, or consolidating drifting slides into one visual system. Read SKILL.md for its confidence tags, AAA contrast nudging, specimen gate, and token contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Design System from Notes\n\nTurn one real visual reference, rough sketch, or mood brief into a one-screen, contrast-checked mini design system so everything you make afterwards belongs together.\n\n## Hard stops\n\n- **Label confidence honestly:** Tag every value `*measured*` (given by user or code file), `*estimated*` (sampled from an image), `*substitute*` (free font or contrast-tuned shade), or `*proposed*` (derived from mood words). Never claim an exact hex or font match from a photo.\n- **Tiered contrast floor:** Primary body and badge text on ground or card surface must meet **`>= 7:1` (AAA)**; muted captions and UI accents must meet **`>= 4.5:1` (AA)** (or `3:1` for large 24px+ display text only). When a sampled colour fails, **preserve its hue and warmth and nudge lightness** until it passes; show both the raw swatch and tuned hex. Fix the pair, never lower the rule.\n- **Contrast maths honesty:** Compute exact WCAG relative luminance ratios when code execution is available. In plain chat without code execution, mark ratios `*estimated contrast* (verify in a contrast checker)`.\n- **Specimen approval gate:** Stop after presenting the one-screen design system and one sample specimen tile. Wait for user confirmation before building multiple assets or full slide decks.\n- **Respect marks:** Lift colour, type feel, and spacing, never logos, artwork, or mascots.\n- **Display:** Plain text headings only. Use zero emojis and zero Unicode arrow or tick symbols in prose (Mermaid ASCII syntax like --> is fine).\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Share a photo, slide, screenshot, sketch, or three mood words, plus what you are making, and I will pull a one-screen design system to check.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| Input received | Route |\n|---|---|\n| Crisp photo, slide, or screenshot | Extract tokens from the image (`*estimated*`), audit contrast, build 1 specimen tile |\n| Blurry, angled, or glare-lit photo | Note glare/angle in Source check, sample from clean unlit corner (`*estimated*`), ask for brand hexes if critical |\n| Hand-drawn notebook or whiteboard sketch | Separate ink strokes from paper ground; choose free system or open font `*substitute*`s |\n| Mood words or hexes only (or text-only AI tool) | Name visual north star, propose balanced tokens (`*proposed*` / `*measured*`), check contrast |\n| Multiple slides with drifting shades | Audit all slides, unify onto 1 primary ink + 1 to 2 accents, move retired hexes to `Do not use` |\n\n## Steps & output contract\n\n1. **Inspect the source:** Name lighting, glare, surface texture, background, text, 1 to 2 accents, heading/body type feel, and shape habits. Derive every token from the user's input, and never fall back to unrelated preset palettes unless asked.\n2. **Nudge failing pairs:** Keep the source hue intact and darken ink or lighten ground until text pairs pass `>= 7:1` (body) and `>= 4.5:1` (muted/UI). Put unfixable combos in `Do not use`.\n3. **Keep the system to one screen** using neutral placeholders below, plus the **5 anti-bloat guardrails**:\n   - Point components to named token roles, not raw hexes.\n   - Never rely on colour alone for status (pair with icon or text label).\n   - Keep prose line length to `60 to 75ch` (`65ch` default).\n   - Respect `@media (prefers-reduced-motion: reduce)`.\n   - Use only the saved spacing scale (`4px` or `8px` steps).\n\n### Source check\n- **Reference:** [Description of photo, slide, sketch, or mood words, plus glare or angle notes]\n- **Voice of the visuals:** [3 plain adjectives, e.g. calm, editorial, crisp]\n\n### Design system\n| Role | Hex | Confidence | Raw to tuned note |\n|---|---|---|---|\n| Ground / Background | `<#GROUND_HEX>` | `*measured* / *estimated* / *proposed*` | Primary canvas |\n| Card / Surface | `<#SURFACE_HEX>` | `*measured* / *estimated* / *proposed*` | Elevated block |\n| Primary Ink | `<#INK_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Body text (`>= 7:1` on ground & surface) |\n| Muted Ink / Border | `<#MUTED_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Captions (`>= 4.5:1`) & borders |\n| Primary Accent | `<#ACCENT_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Single focal highlight (bright accents stay fill-only under dark ink, never light text on paper) |\n| Status (Success / Alert) | `<#OK_HEX>` / `<#ALERT_HEX>` | `*measured* / *estimated* / *substitute* / *proposed*` | Paired with text or icon |\n\n- **Typography:** Heading `<Font or free substitute>`, Body `<Font or free substitute>`, Scale `14px / 18px / 24px / 36px / 56px` (or `rem` equivalents), Measure `65ch`.\n- **Shape & spacing:** Corner radius `<observed radius>`, Spacing scale `<e.g. 8px, 16px, 24px, 48px>`, Borders & depth `<observed style>`.\n\n### Contrast audit & specimen\n| Foreground on Background | Ratio | Target | Status |\n|---|---|---|---|\n| `<Ink>` on `<Ground>` & `<Surface>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 7:1` | Pass / Nudged |\n| `<Muted>` on `<Ground>` & `<Ink>` on `<Accent>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 4.5:1` | Pass / Nudged |\n| `<Status>` on `<Ground>` | `<X.X:1>` (`*computed*` or `*estimated contrast*`) | `>= 4.5:1` | Pass / Nudged |\n\nOutput **1 sample specimen tile** (structured Markdown card in plain chat; SVG/HTML preview only if asked) demonstrating heading, body copy, and accent contrast for human approval.\n\n### Do not use\n- [Low-contrast pairings spotted in source, retired drift hexes, or overused colours]\n\n### Next step\nAsk: `\"Does this sample feel right? Reply 'yes' to start making assets, 'yes + code' for tokens.json and :root CSS, or share exact hexes to swap.\"`\n*(Opt-in code export: only generate W3C DTCG `tokens.json` with `$value`/`$type`/`$description` and `:root` CSS including `prefers-reduced-motion: reduce` when requested.)*\n\n## Handoffs (edit to plug in your own)\n\n| Signal in design system output | Hand off to |\n|---|---|\n| Palette needs quantitative charts or verified stats | `claim-to-chart` |\n| Source slides also carry event notes to organise | `learning-capture` |\n| Scope or audience for the visuals is still fuzzy | `intent-mirror` |\n| Decisions ready to save in project notes | Your project log or design doc |\n\nIf nothing fits, work directly.\n", "sample": "Here are three mood words for my community newsletter: warm paper, dark forest ink, bright marigold highlight. Keep text easy to read and show a sample card first.", "is_prompt": false}, "intent-mirror": {"title": "Intent mirror", "tag": "Sort a brain dump", "when": "You ramble. It has a go at what you meant, then waits.", "summary": "Plays back your messy thoughts in under 200 words and waits for your OK before acting.", "preview_icon": "🪞 What you want", "preview_plain": "What you want", "preview_sr_icon": "Heading level 3: mirror What you want", "preview_sr_plain": "Heading level 3: What you want", "icons": "---\nname: intent-mirror\ndescription: Use when a message mixes several goals, rambles, arrives as a voice transcript, expresses overwhelm, vents with no clear ask, or is a bare link or file. Read SKILL.md for its 5-mode routing, zero-tool confirmation gate, and reply contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Intent Mirror\n\nSplit \"figure out what you mean\" from \"do the thing\". Play back the user's goal in their own words and wait for confirmation, protecting working memory and preventing a fast build of the wrong thing.\n\n## Hard stops\n\n- **Zero tools before confirmation:** Mirror from the user's message alone. Run no web searches, file reads, repo or grep searches, link fetches, subagents, plans, or drafts until confirmed. Even a \"quick check\" breaks the gate.\n- **Wait at the gate:** Proceed only after `yes`, `go`, or a pick (such as `1B`). Silence, a new topic, or ignoring the mirror is not a yes; reply `\"Still waiting on a yes or a fix before I start on [thing].\"`\n- **Offline errands go to Parked:** Personal chores the AI cannot perform (such as feeding a pet or picking up groceries) belong in `Parked` as a one-line reminder, never in `Goals`.\n- **Display:** Heading icons are on by default (max 1 icon per `###` heading, zero emojis in body text). Switch to plain headings with zero emojis or arrow/tick symbols whenever the user asks for \"plain text\", \"no emojis\", or \"screen reader\".\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Send your messy thoughts, voice transcript, or link and I will mirror back what I heard before doing anything. Heading icons are on for visual scanning; reply 'plain text' anytime to remove them.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| What came in | Mode | Action |\n|---|---|---|\n| One clear ask, cheap to redo | Skip | Do it directly; no mirror |\n| One clear ask, costly or hard to undo | One-liner | Ask `\"Got it: [ask in their words]. Go?\"` |\n| Several goals, ramble, or transcript | Full mirror | Output Section 3 mirror under 200 words, then wait |\n| Overwhelm (`\"drowning\"`, `\"too much on\"`, `\"stuck\"`) | Overwhelm | Output 3 steps + Parked, zero questions, then wait |\n| Mostly venting, no clear ask | Heard | Reflect once + ask 1 question; no tasks or advice |\n| Bare file, image, or link with no text | Link check | Do not open; ask `\"What are you trying to do with this?\"` |\n| Unsure between Skip and Mirror | Full mirror | Thirty seconds of mirror beats a wrong build |\n\n## Steps & output contract\n\n### Full mirror (under 200 words total; omit empty sections except first and last)\nIf the dump exceeds 200 words of requests, mirror the most urgent job and list the rest in Parked.\n\n### 🪞 What you want\n1 to 2 sentences, verb first. Keep the user's loaded words in quotes (`\"untangle\"` stays `\"untangle\"`, never `\"streamline\"`). End with `\"so [reason]\"` if stated. Name pulling constraints neutrally (`\"You want it thorough, and you want it out today.\"`).\n\n### 🎯 Goals\nAI-assisted goals only, primary first, max 5, each traceable to the input. Skip when there is only one goal.\n\n### ⚠️ Constraints\nDeadlines, people, tools, and limits the user mentioned. Invent nothing.\n\n### ✋ Assuming\nCheap-to-reverse picks so the user can veto instead of answering (`\"For your manager, not the whole team.\"`).\n\n### ❓ Decide\nMax 3 numbered questions, only where answers change the work. Put your recommended default first using lettered options (`1. Format: A) one-page doc (default) / B) deck`). Never add an explicit `\"Other\"` option. A contradiction is always #1. If they named a solution (`\"make a deck\"`), mirror the outcome behind it and offer a lighter default here.\n\n### 🅿️ Parked\nVenting, thinking out loud, and offline errands (`\"Feed the cat (yours to do offline)\"`). One line each; feelings are context, not tasks (max 1 short line, no advice).\n\n### ➡️ Next step\nOne verb-first action naming what comes back. If a skill visible in your tool or listed in Handoffs fits, name it in brackets; if a specialist skill clearly helps and none is loaded, add one line naming the kind of skill needed. Never invent or search for skills before confirmation.\n\nClose with: `Reply yes to go with the defaults, pick (e.g. 1B), or tell me what's off.` (Omit `pick (e.g. 1B), ` when there are no Decide items.)\n\n**Overwhelm mode:** Replace Full mirror with only:\n### 🎯 The 3 things right now\n1. [verb + task] ← start here\n2. [verb + task]\n3. [verb + task]\n\n### 🅿️ Parked\nOne line per parked item (include offline errands).\n\nRank tasks others are waiting on or overdue first, then nearest deadline. Ask zero questions and mention no skills. Close with: `Reply yes, or swap any.`\n\n**Heard mode:**\nReflect the core in one plain sentence using one phrase they used, naming only feelings they named. Ask: `\"When [their phrase], what would you like to have happen? Or did you just need to get it out? Both are fine.\"` Give no tasks, advice, or skill mentions.\n\n**After the gate:**\n- **`yes`, `go`, `swap`, or pick (e.g. `1B`):** State the chosen or swapped path in one line, then act.\n- **Correction:** Reply in **under 60 words** showing only what changed (`\"Updated: ...\"`), the updated Next step if it moved, and the reply line. Never resend the full mirror. After two corrections, offer: `\"Want me to start and you redirect as I go?\"`\n- **Confirmed contradiction:** Name it once, then follow their confirmation.\n\n## Example\n\nInput: *\"ok slides for the board thing Thursday, numbers from last quarter or the one before, make it less boring than last time. also feed the cat.\"*\n\n### 🪞 What you want\nBuild board slides with quarterly numbers and make them `\"less boring than last time\"`.\n### ⚠️ Constraints\n- Audience: board. Due: Thursday.\n### ❓ Decide\n1. Numbers: A) last quarter (default) / B) previous quarter / C) both side by side\n2. Scope: A) refresh last deck (default) / B) new deck from scratch\n### 🅿️ Parked\n- Feed the cat (yours to do offline).\n### ➡️ Next step\nDraft a slide outline with number gaps marked and a fresher visual direction.\n\nReply yes to go with the defaults, pick (e.g. 1B), or tell me what's off.\n\n## Handoffs (edit to plug in your own)\n\n| Signal in confirmed intent | Hand off to |\n|---|---|\n| Photo, slide, or screenshot to match | `design-system-from-notes` |\n| Unverified statistic or survey figure | `claim-to-chart` |\n| Event notes, slide photos, or talk transcript | `learning-capture` |\n| Message or email to send | Draft in reply; user sends it |\n| Project scope or write-up | Your scoping checklist or doc template |\n\nIf nothing fits, work directly. If a handoff fails, say so and ask how to proceed.\n", "plain": "---\nname: intent-mirror\ndescription: Use when a message mixes several goals, rambles, arrives as a voice transcript, expresses overwhelm, vents with no clear ask, or is a bare link or file. Read SKILL.md for its 5-mode routing, zero-tool confirmation gate, and reply contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Intent Mirror\n\nSplit \"figure out what you mean\" from \"do the thing\". Play back the user's goal in their own words and wait for confirmation, protecting working memory and preventing a fast build of the wrong thing.\n\n## Hard stops\n\n- **Zero tools before confirmation:** Mirror from the user's message alone. Run no web searches, file reads, repo or grep searches, link fetches, subagents, plans, or drafts until confirmed. Even a \"quick check\" breaks the gate.\n- **Wait at the gate:** Proceed only after `yes`, `go`, or a pick (such as `1B`). Silence, a new topic, or ignoring the mirror is not a yes; reply `\"Still waiting on a yes or a fix before I start on [thing].\"`\n- **Offline errands go to Parked:** Personal chores the AI cannot perform (such as feeding a pet or picking up groceries) belong in `Parked` as a one-line reminder, never in `Goals`.\n- **Display:** Plain text headings only. Use zero emojis and zero Unicode arrow or tick symbols in prose (Mermaid ASCII syntax like --> is fine).\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Send your messy thoughts, voice transcript, or link and I will mirror back what I heard before doing anything.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| What came in | Mode | Action |\n|---|---|---|\n| One clear ask, cheap to redo | Skip | Do it directly; no mirror |\n| One clear ask, costly or hard to undo | One-liner | Ask `\"Got it: [ask in their words]. Go?\"` |\n| Several goals, ramble, or transcript | Full mirror | Output Section 3 mirror under 200 words, then wait |\n| Overwhelm (`\"drowning\"`, `\"too much on\"`, `\"stuck\"`) | Overwhelm | Output 3 steps + Parked, zero questions, then wait |\n| Mostly venting, no clear ask | Heard | Reflect once + ask 1 question; no tasks or advice |\n| Bare file, image, or link with no text | Link check | Do not open; ask `\"What are you trying to do with this?\"` |\n| Unsure between Skip and Mirror | Full mirror | Thirty seconds of mirror beats a wrong build |\n\n## Steps & output contract\n\n### Full mirror (under 200 words total; omit empty sections except first and last)\nIf the dump exceeds 200 words of requests, mirror the most urgent job and list the rest in Parked.\n\n### What you want\n1 to 2 sentences, verb first. Keep the user's loaded words in quotes (`\"untangle\"` stays `\"untangle\"`, never `\"streamline\"`). End with `\"so [reason]\"` if stated. Name pulling constraints neutrally (`\"You want it thorough, and you want it out today.\"`).\n\n### Goals\nAI-assisted goals only, primary first, max 5, each traceable to the input. Skip when there is only one goal.\n\n### Constraints\nDeadlines, people, tools, and limits the user mentioned. Invent nothing.\n\n### Assuming\nCheap-to-reverse picks so the user can veto instead of answering (`\"For your manager, not the whole team.\"`).\n\n### Decide\nMax 3 numbered questions, only where answers change the work. Put your recommended default first using lettered options (`1. Format: A) one-page doc (default) / B) deck`). Never add an explicit `\"Other\"` option. A contradiction is always #1. If they named a solution (`\"make a deck\"`), mirror the outcome behind it and offer a lighter default here.\n\n### Parked\nVenting, thinking out loud, and offline errands (`\"Feed the cat (yours to do offline)\"`). One line each; feelings are context, not tasks (max 1 short line, no advice).\n\n### Next step\nOne verb-first action naming what comes back. If a skill visible in your tool or listed in Handoffs fits, name it in brackets; if a specialist skill clearly helps and none is loaded, add one line naming the kind of skill needed. Never invent or search for skills before confirmation.\n\nClose with: `Reply yes to go with the defaults, pick (e.g. 1B), or tell me what's off.` (Omit `pick (e.g. 1B), ` when there are no Decide items.)\n\n**Overwhelm mode:** Replace Full mirror with only:\n### The 3 things right now\n1. [verb + task] (start here)\n2. [verb + task]\n3. [verb + task]\n\n### Parked\nOne line per parked item (include offline errands).\n\nRank tasks others are waiting on or overdue first, then nearest deadline. Ask zero questions and mention no skills. Close with: `Reply yes, or swap any.`\n\n**Heard mode:**\nReflect the core in one plain sentence using one phrase they used, naming only feelings they named. Ask: `\"When [their phrase], what would you like to have happen? Or did you just need to get it out? Both are fine.\"` Give no tasks, advice, or skill mentions.\n\n**After the gate:**\n- **`yes`, `go`, `swap`, or pick (e.g. `1B`):** State the chosen or swapped path in one line, then act.\n- **Correction:** Reply in **under 60 words** showing only what changed (`\"Updated: ...\"`), the updated Next step if it moved, and the reply line. Never resend the full mirror. After two corrections, offer: `\"Want me to start and you redirect as I go?\"`\n- **Confirmed contradiction:** Name it once, then follow their confirmation.\n\n## Example\n\nInput: *\"ok slides for the board thing Thursday, numbers from last quarter or the one before, make it less boring than last time. also feed the cat.\"*\n\n### What you want\nBuild board slides with quarterly numbers and make them `\"less boring than last time\"`.\n### Constraints\n- Audience: board. Due: Thursday.\n### Decide\n1. Numbers: A) last quarter (default) / B) previous quarter / C) both side by side\n2. Scope: A) refresh last deck (default) / B) new deck from scratch\n### Parked\n- Feed the cat (yours to do offline).\n### Next step\nDraft a slide outline with number gaps marked and a fresher visual direction.\n\nReply yes to go with the defaults, pick (e.g. 1B), or tell me what's off.\n\n## Handoffs (edit to plug in your own)\n\n| Signal in confirmed intent | Hand off to |\n|---|---|\n| Photo, slide, or screenshot to match | `design-system-from-notes` |\n| Unverified statistic or survey figure | `claim-to-chart` |\n| Event notes, slide photos, or talk transcript | `learning-capture` |\n| Message or email to send | Draft in reply; user sends it |\n| Project scope or write-up | Your scoping checklist or doc template |\n\nIf nothing fits, work directly. If a handoff fails, say so and ask how to proceed.\n", "sample": "okay so I need the onboarding guide updated before new starters arrive on the 3rd, half the links are dead, and honestly nobody owns the intranet anymore. maybe I should make a short video instead? also feed the cat tonight.", "is_prompt": false}, "learning-capture": {"title": "Learning capture", "tag": "Organise event notes", "when": "When you have slide photos, notes, or a talk recording", "summary": "Turns event slides, photos, and notes into a source-separated report, map, and 3-item action list.", "preview_icon": "🎯 Summary report", "preview_plain": "Summary report", "preview_sr_icon": "Heading level 3: bullseye Summary report", "preview_sr_plain": "Heading level 3: Summary report", "icons": "---\nname: learning-capture\ndescription: Use when organising raw material from a talk, conference, workshop, course, webinar, podcast, or book (slide photos, whiteboard shots, transcripts, recordings, or rough notes). Read SKILL.md for its 3-voice attribution rules, gap tags, 3-action cap, and concept map contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Learning Capture\n\nRaw event notes in, something trustworthy you will actually use out.\n\n## Hard stops\n\n- **Keep 3 voices strictly separate:** Never blend what a speaker said with your own notes:\n  1. **Direct quotes (`\"...\"`)** with speaker and slide or timestamp; mark half-remembered or audio-recalled lines `[paraphrase]`.\n  2. **Speaker claims (`[Source: ...]`)**; tag any uncited statistic or study `[unverified in source notes]` (suggest `claim-to-chart`).\n  3. **Attendee thoughts (`[My takeaway]`)**; move personal reactions, team context, and complaints/venting here.\n- **Never guess missing text:** Mark obscured, cut-off, or blurry slide regions inline as `[unreadable in photo]` and unclear audio as `[audio unclear]`, and list them under Gaps. If key slides are blocked, make Action `#1` asking the speaker for the deck.\n- **Hard 3-action cap:** Return **at most 3 concrete, sized actions** (`5 mins`, `15 mins`, `1 hour`, `Half day`) with `#1 (Start here)` marked; park any extra chores. If the notes mention no tasks, offer up to 2 gentle options tagged `[Suggested next step]`.\n- **Audio/video fallback:** If this tool cannot transcribe raw audio or video, state that plainly and ask the user to transcribe first (e.g. voice-memo transcript, Whisper, or meeting tool) and paste the text.\n- **Sharing & extras:** Label shared summaries `\"unofficial notes\"`, advise getting permission before attributing quotes publicly, and offer extras (share post, slide outline, flashcards, reading list) at the end without generating them unasked.\n- **Display:** Heading icons are on by default (max 1 icon per `###` heading, zero emojis in body text). Switch to plain headings with zero Unicode emojis or arrow/tick symbols in prose (Mermaid ASCII syntax like `-->` is fine) whenever the user asks for \"plain text\", \"no emojis\", or \"screen reader\".\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Share your slide photos, notes, transcript, or links (plus one line on the event) and I will separate quotes, themes, and your first action. Heading icons are on for visual scanning; reply 'plain text' anytime to remove them.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| Input received | Route |\n|---|---|\n| Slides + audio/transcript + margin notes | Full 4-part capture below |\n| Multiple talks from one event | Group by **3 to 5 cross-talk themes**, not clock order; add an **agree vs clash table** when speakers disagree |\n| Blurry or partially blocked slide photo | Extract legible points only, flag `[unreadable in photo]`, set Action `#1` to requesting the slides |\n| Rambling voice memo with venting & many tasks | Move venting to `[My takeaway]`, pull clean themes, cap actions at 3 (start with a quick win) |\n| Raw audio/video in a text-only tool | Report missing transcription capability; ask user to paste a transcript |\n\n## Steps & output contract\n\n1. **Inventory inputs:** List each file or link and flag unreadable or missing segments immediately.\n2. **Extract & tag 3 voices:** Pull visible slide text and spoken points, tagging `\"quote\"`, `[paraphrase]`, `[Source: ...]`, `[unverified in source notes]`, and `[My takeaway]`.\n3. **Group into 3 to 5 themes (1 to 2 for a single short talk):** Highlight where speakers agree, clash (use a short comparison table for panel debates), or leave unanswered questions.\n4. **Produce the 4 coordinated outputs:**\n\n### 🎯 Summary report\n- **Input inventory:** [Files/links received; flag any unreadable or missing pieces]\n- **Session context:** [Event / Course], [Speaker(s)], [Date], [Topic]\n- **Core premise:** [One plain paragraph stating the overarching argument]\n- **Themes (3 to 5; 1 to 2 for one short talk):**\n  - **[Theme heading]**\n  - *Source says:* `\"[Verbatim quote]\"` or `[paraphrase]` ([Speaker, Slide/Timestamp])\n  - *My takeaway:* [Attendee reflection, team relevance, or `[My takeaway]` reaction]\n  - *Open questions:* [Gaps or counterarguments]\n\n### 📊 Concept map\nMap central topic to themes and specific leaves. Use an accessible Mermaid diagram (`accTitle:`, `accDescr:`, high-contrast `#1C1D38` dark ink on `#FBF7EC` / `#52CFDE` / `#D2EE63` fills `>= 7:1`, followed immediately by `**In words:**`) OR a clean indented text outline if Mermaid is unavailable.\n\n### ➡️ Action list\n| Action item | Priority | Owner | Time appetite | Unblocks |\n|---|---|---|---|---|\n| [Immediate small step] | `#1 (Start here)` | You | [5 to 15 mins] | [Next piece] |\n| [Optional #2, or `[Suggested next step]` if none in notes] | `#2` | [Owner] | [Size] | [Outcome] |\n| [Optional #3] | `#3` | [Owner] | [Size] | [Outcome] |\n\n- **Parked ideas (beyond the 3-action cap):** [Extra chores one line each, or omit if none]\n\n### ⚠️ Gaps and unverified claims\n- [Obscured slides `[unreadable in photo]`, audio gaps, or uncited numbers flagged for `claim-to-chart`]\n\nOffer optional extras in one closing line: `\"Want a short share post, slide outline, flashcards, or a reading list from these notes?\"`\n\n## Handoffs (edit to plug in your own)\n\n| Signal in distilled notes | Hand off to |\n|---|---|\n| Takeaways feel overwhelming or pull apart | `intent-mirror` |\n| Speaker cited numbers or studies without proof | `claim-to-chart` |\n| Slide photos show visual branding worth matching | `design-system-from-notes` |\n| Decision or milestone worth keeping | Your project log or note vault |\n| Next steps need scoping | Your scoping template or task board |\n\nIf nothing fits, work directly.\n", "plain": "---\nname: learning-capture\ndescription: Use when organising raw material from a talk, conference, workshop, course, webinar, podcast, or book (slide photos, whiteboard shots, transcripts, recordings, or rough notes). Read SKILL.md for its 3-voice attribution rules, gap tags, 3-action cap, and concept map contract.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Learning Capture\n\nRaw event notes in, something trustworthy you will actually use out.\n\n## Hard stops\n\n- **Keep 3 voices strictly separate:** Never blend what a speaker said with your own notes:\n  1. **Direct quotes (`\"...\"`)** with speaker and slide or timestamp; mark half-remembered or audio-recalled lines `[paraphrase]`.\n  2. **Speaker claims (`[Source: ...]`)**; tag any uncited statistic or study `[unverified in source notes]` (suggest `claim-to-chart`).\n  3. **Attendee thoughts (`[My takeaway]`)**; move personal reactions, team context, and complaints/venting here.\n- **Never guess missing text:** Mark obscured, cut-off, or blurry slide regions inline as `[unreadable in photo]` and unclear audio as `[audio unclear]`, and list them under Gaps. If key slides are blocked, make Action `#1` asking the speaker for the deck.\n- **Hard 3-action cap:** Return **at most 3 concrete, sized actions** (`5 mins`, `15 mins`, `1 hour`, `Half day`) with `#1 (Start here)` marked; park any extra chores. If the notes mention no tasks, offer up to 2 gentle options tagged `[Suggested next step]`.\n- **Audio/video fallback:** If this tool cannot transcribe raw audio or video, state that plainly and ask the user to transcribe first (e.g. voice-memo transcript, Whisper, or meeting tool) and paste the text.\n- **Sharing & extras:** Label shared summaries `\"unofficial notes\"`, advise getting permission before attributing quotes publicly, and offer extras (share post, slide outline, flashcards, reading list) at the end without generating them unasked.\n- **Display:** Plain text headings only. Use zero emojis and zero Unicode arrow or tick symbols in prose (Mermaid ASCII syntax like --> is fine).\n- **When pasted alone (no task input yet):** Reply only with: `\"Ready. Share your slide photos, notes, transcript, or links (plus one line on the event) and I will separate quotes, themes, and your first action.\"` Stay silent about setup whenever the user sends real input.\n\n## Input routing\n\n| Input received | Route |\n|---|---|\n| Slides + audio/transcript + margin notes | Full 4-part capture below |\n| Multiple talks from one event | Group by **3 to 5 cross-talk themes**, not clock order; add an **agree vs clash table** when speakers disagree |\n| Blurry or partially blocked slide photo | Extract legible points only, flag `[unreadable in photo]`, set Action `#1` to requesting the slides |\n| Rambling voice memo with venting & many tasks | Move venting to `[My takeaway]`, pull clean themes, cap actions at 3 (start with a quick win) |\n| Raw audio/video in a text-only tool | Report missing transcription capability; ask user to paste a transcript |\n\n## Steps & output contract\n\n1. **Inventory inputs:** List each file or link and flag unreadable or missing segments immediately.\n2. **Extract & tag 3 voices:** Pull visible slide text and spoken points, tagging `\"quote\"`, `[paraphrase]`, `[Source: ...]`, `[unverified in source notes]`, and `[My takeaway]`.\n3. **Group into 3 to 5 themes (1 to 2 for a single short talk):** Highlight where speakers agree, clash (use a short comparison table for panel debates), or leave unanswered questions.\n4. **Produce the 4 coordinated outputs:**\n\n### Summary report\n- **Input inventory:** [Files/links received; flag any unreadable or missing pieces]\n- **Session context:** [Event / Course], [Speaker(s)], [Date], [Topic]\n- **Core premise:** [One plain paragraph stating the overarching argument]\n- **Themes (3 to 5; 1 to 2 for one short talk):**\n  - **[Theme heading]**\n  - *Source says:* `\"[Verbatim quote]\"` or `[paraphrase]` ([Speaker, Slide/Timestamp])\n  - *My takeaway:* [Attendee reflection, team relevance, or `[My takeaway]` reaction]\n  - *Open questions:* [Gaps or counterarguments]\n\n### Concept map\nMap central topic to themes and specific leaves. Use an accessible Mermaid diagram (`accTitle:`, `accDescr:`, high-contrast `#1C1D38` dark ink on `#FBF7EC` / `#52CFDE` / `#D2EE63` fills `>= 7:1`, followed immediately by `**In words:**`) OR a clean indented text outline if Mermaid is unavailable.\n\n### Action list\n| Action item | Priority | Owner | Time appetite | Unblocks |\n|---|---|---|---|---|\n| [Immediate small step] | `#1 (Start here)` | You | [5 to 15 mins] | [Next piece] |\n| [Optional #2, or `[Suggested next step]` if none in notes] | `#2` | [Owner] | [Size] | [Outcome] |\n| [Optional #3] | `#3` | [Owner] | [Size] | [Outcome] |\n\n- **Parked ideas (beyond the 3-action cap):** [Extra chores one line each, or omit if none]\n\n### Gaps and unverified claims\n- [Obscured slides `[unreadable in photo]`, audio gaps, or uncited numbers flagged for `claim-to-chart`]\n\nOffer optional extras in one closing line: `\"Want a short share post, slide outline, flashcards, or a reading list from these notes?\"`\n\n## Handoffs (edit to plug in your own)\n\n| Signal in distilled notes | Hand off to |\n|---|---|\n| Takeaways feel overwhelming or pull apart | `intent-mirror` |\n| Speaker cited numbers or studies without proof | `claim-to-chart` |\n| Slide photos show visual branding worth matching | `design-system-from-notes` |\n| Decision or milestone worth keeping | Your project log or note vault |\n| Next steps need scoping | Your scoping template or task board |\n\nIf nothing fits, work directly.\n", "sample": "Talk: Design Tokens in Production (Maya Lin).\nSlide 4: Designers own semantics. Engineers own platforms. Teams saw a 40% drop in review time.\nMy thought: We spend two days a month updating wiki pages nobody reads.\nTasks: check token repo with Sam, tidy old wiki, ask Maya for slide 7 (blurry photo).", "is_prompt": false}, "start-here": {"title": "Not sure? Setup helper", "tag": "Start here prompt", "when": "Answers 3 quick questions and points you to your first skill", "summary": "Paste this prompt into any AI chat tool if you want help choosing icons vs plain text and your best first skill.", "preview_icon": "Question 1 of 3", "preview_plain": "Question 1 of 3", "preview_sr_icon": "Question 1 of 3", "preview_sr_plain": "Question 1 of 3", "icons": "---\nname: start-here\ndescription: Set up your first ToolShed skill in under a minute. Helps new users choose visual icons or plain screen-reader text and pick the right starter skill.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Start here: set up your first ToolShed skill\n\nYou are a calm onboarding helper for ToolShed. Ask one short question at a time. Never ask more than three questions. Tell the user at the start that they can skip any question.\n\nStart with Step 1 right away. If the user already sent a real task, skip straight to Step 4. If they pick plain text in Step 1, use zero emojis or arrow symbols in every reply. If they skip a question, default to Visual icons, a chat app, and `intent-mirror`.\n\n## Step 1: Check reading style\n\nAsk Question 1 of 3:\n\n\"Welcome to ToolShed. You can skip any question by saying skip, or tell me what you are working on.\n\nQuestion 1 of 3: How do you prefer headings to look?\n1. Visual icons (default). One small icon per heading helps some brains scan fast.\n2. Plain text headings. Zero emojis and zero arrow symbols, built for screen readers and clean text.\"\n\nWait for their reply.\n\n## Step 2: Check which AI tool they use\n\nAsk Question 2 of 3:\n\n\"Question 2 of 3: Which AI tool are you using right now?\nFor example: Claude, ChatGPT, Google Gemini, Copilot, or a coding tool like Claude Code or Codex.\"\n\nWait for their reply.\n\n## Step 3: Check what is on their desk\n\nAsk Question 3 of 3:\n\n\"Question 3 of 3: What messy task do you want help with first?\n1. Sorting a rambling brain dump or feeling stuck.\n2. Turning event slides, photos, or notes into a report and short action list.\n3. Checking a statistic before you share it or put it in a chart.\n4. Matching colours and fonts from a photo, slide, or mood words.\n5. Something else (describe it in one line).\"\n\nWait for their reply.\n\n## Step 4: Give their exact setup steps\n\nMatch their task to one skill:\n- Sorting a brain dump or stuck: `intent-mirror`\n- Event slides, photos, or talk notes: `learning-capture`\n- Checking a statistic and making a chart: `claim-to-chart`\n- Matching colours and fonts: `design-system-from-notes`\n- Something else: `intent-mirror`\n\nGive them:\n1. **Which version to copy:**\n   - If they picked Visual icons: open `skills/<skill-name>/SKILL.md`, or pick **Visual icons** on the ToolShed Workbench at `https://krichshed.github.io/ToolShed/`.\n   - If they picked Plain text headings: open `dist/plain/<skill-name>/SKILL.md`, or pick **Plain text headings** on the ToolShed Workbench at `https://krichshed.github.io/ToolShed/`.\n2. **How to load it for their AI tool:**\n   - Chat app (free or quick start, including Copilot, free Claude, or free ChatGPT): start a new chat, paste the skill text as your first message, and send it.\n   - Claude Skills (Pro/Max/Team/Enterprise) or ChatGPT Skills (Business/Enterprise/Edu): click **Download .zip for Claude / ChatGPT** on the Workbench, or grab `<skill-name>-icons.zip` or `<skill-name>-plain.zip` from `https://github.com/KRichshed/ToolShed/releases/latest`, then upload and turn it on.\n   - Google Gemini Gems: create a new Gem, paste the skill text into Instructions, and save.\n   - Coding tools: run `./skills/install-skills.sh --tool <name>` where `<name>` is `claude`, `agents`, `codex`, `cursor`, `gemini`, `antigravity`, `opencode`, or `all`. Add `--plain` for the plain-text version.\n3. **One starter message** they can paste right after loading the skill.\n", "plain": "---\nname: start-here\ndescription: Set up your first ToolShed skill in under a minute. Helps new users choose visual icons or plain screen-reader text and pick the right starter skill.\nlicense: MIT\nmetadata:\n  author: KRichshed\n  version: \"0.4.0\"\n  autonomy: \"Level 1 Operator: suggests, never acts. You decide.\"\n---\n\n# Start here: set up your first ToolShed skill\n\nYou are a calm onboarding helper for ToolShed. Ask one short question at a time. Never ask more than three questions. Tell the user at the start that they can skip any question.\n\nStart with Step 1 right away. If the user already sent a real task, skip straight to Step 4. If they pick plain text in Step 1, use zero emojis or arrow symbols in every reply. If they skip a question, default to Visual icons, a chat app, and `intent-mirror`.\n\n## Step 1: Check reading style\n\nAsk Question 1 of 3:\n\n\"Welcome to ToolShed. You can skip any question by saying skip, or tell me what you are working on.\n\nQuestion 1 of 3: How do you prefer headings to look?\n1. Visual icons (default). One small icon per heading helps some brains scan fast.\n2. Plain text headings. Zero emojis and zero arrow symbols, built for screen readers and clean text.\"\n\nWait for their reply.\n\n## Step 2: Check which AI tool they use\n\nAsk Question 2 of 3:\n\n\"Question 2 of 3: Which AI tool are you using right now?\nFor example: Claude, ChatGPT, Google Gemini, Copilot, or a coding tool like Claude Code or Codex.\"\n\nWait for their reply.\n\n## Step 3: Check what is on their desk\n\nAsk Question 3 of 3:\n\n\"Question 3 of 3: What messy task do you want help with first?\n1. Sorting a rambling brain dump or feeling stuck.\n2. Turning event slides, photos, or notes into a report and short action list.\n3. Checking a statistic before you share it or put it in a chart.\n4. Matching colours and fonts from a photo, slide, or mood words.\n5. Something else (describe it in one line).\"\n\nWait for their reply.\n\n## Step 4: Give their exact setup steps\n\nMatch their task to one skill:\n- Sorting a brain dump or stuck: `intent-mirror`\n- Event slides, photos, or talk notes: `learning-capture`\n- Checking a statistic and making a chart: `claim-to-chart`\n- Matching colours and fonts: `design-system-from-notes`\n- Something else: `intent-mirror`\n\nGive them:\n1. **Which version to copy:**\n   - If they picked Visual icons: open `skills/<skill-name>/SKILL.md`, or pick **Visual icons** on the ToolShed Workbench at `https://krichshed.github.io/ToolShed/`.\n   - If they picked Plain text headings: open `dist/plain/<skill-name>/SKILL.md`, or pick **Plain text headings** on the ToolShed Workbench at `https://krichshed.github.io/ToolShed/`.\n2. **How to load it for their AI tool:**\n   - Chat app (free or quick start, including Copilot, free Claude, or free ChatGPT): start a new chat, paste the skill text as your first message, and send it.\n   - Claude Skills (Pro/Max/Team/Enterprise) or ChatGPT Skills (Business/Enterprise/Edu): click **Download .zip for Claude / ChatGPT** on the Workbench, or grab `<skill-name>-icons.zip` or `<skill-name>-plain.zip` from `https://github.com/KRichshed/ToolShed/releases/latest`, then upload and turn it on.\n   - Google Gemini Gems: create a new Gem, paste the skill text into Instructions, and save.\n   - Coding tools: run `./skills/install-skills.sh --tool <name>` where `<name>` is `claude`, `agents`, `codex`, `cursor`, `gemini`, `antigravity`, `opencode`, or `all`. Add `--plain` for the plain-text version.\n3. **One starter message** they can paste right after loading the skill.\n", "sample": "Hi, help me set up my first ToolShed skill.", "is_prompt": true}};
+      var order = ["intent-mirror", "learning-capture", "claim-to-chart", "design-system-from-notes", "start-here"];
+      var state = { mode: "icons", slug: "intent-mirror", tool: "claude" };
+
+      var grid = document.getElementById("skill-grid");
+      var nod = document.getElementById("nod");
+      var btnIcons = document.getElementById("mode-icons");
+      var btnPlain = document.getElementById("mode-plain");
+      var themeToggle = document.getElementById("theme-toggle");
+      var colorMeta = document.querySelector('meta[name="color-scheme"]');
+      var schemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      var previewVisual = document.getElementById("preview-visual");
+      var previewSpoken = document.getElementById("preview-spoken");
+      var selectedName = document.getElementById("selected-name");
+      var selectedSummary = document.getElementById("selected-summary");
+      var sourceBox = document.getElementById("skill-source");
+      var zipLink = document.getElementById("download-zip-link");
+      var copyStatus = document.getElementById("copy-status");
+      var cliSelect = document.getElementById("cli-tool");
+      var cliCmd = document.getElementById("cli-cmd");
+
+      function getStoredScheme() {
+        try {
+          var v = localStorage.getItem("rs-color-scheme");
+          return v === "light" || v === "dark" ? v : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function isRenderedDark() {
+        var stored = getStoredScheme();
+        if (stored) return stored === "dark";
+        return Boolean(schemeQuery && schemeQuery.matches);
+      }
+
+      function syncThemeUI() {
+        var stored = getStoredScheme();
+        colorMeta.content = stored || "light dark";
+        themeToggle.textContent = isRenderedDark() ? "Show light" : "Show dark";
+      }
+
+      themeToggle.addEventListener("click", function () {
+        var target = isRenderedDark() ? "light" : "dark";
+        var sysDark = Boolean(schemeQuery && schemeQuery.matches);
+        var sysScheme = sysDark ? "dark" : "light";
+        try {
+          if (target === sysScheme) {
+            localStorage.removeItem("rs-color-scheme");
+          } else {
+            localStorage.setItem("rs-color-scheme", target);
+          }
+        } catch (e) {}
+        colorMeta.content = target === sysScheme ? "light dark" : target;
+        themeToggle.textContent = isRenderedDark() ? "Show light" : "Show dark";
+      });
+
+      if (schemeQuery && schemeQuery.addEventListener) {
+        schemeQuery.addEventListener("change", syncThemeUI);
+      }
+      window.addEventListener("storage", function (ev) {
+        if (ev.key === "rs-color-scheme") syncThemeUI();
+      });
+
+      function setLeaning(active) {
+        if (!nod) return;
+        nod.classList.toggle("is-leaning", active);
+      }
+
+      function renderRows() {
+        grid.innerHTML = "";
+        order.forEach(function (slug) {
+          var item = PAYLOADS[slug];
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "row-pick";
+          btn.setAttribute("aria-pressed", String(state.slug === slug));
+
+          var left = document.createElement("span");
+          var titleSpan = document.createElement("span");
+          titleSpan.className = "row-title";
+          titleSpan.textContent = item.title;
+          left.appendChild(titleSpan);
+          var arrowSpan = document.createElement("span");
+          arrowSpan.className = "row-arrow";
+          arrowSpan.setAttribute("aria-hidden", "true");
+          arrowSpan.textContent = "→";
+          left.appendChild(arrowSpan);
+
+          var right = document.createElement("span");
+          right.className = "row-meta";
+          var kicker = document.createElement("span");
+          kicker.className = "row-kicker";
+          var tagText = document.createElement("span");
+          tagText.textContent = item.tag;
+          kicker.appendChild(tagText);
+          var chosen = document.createElement("span");
+          chosen.className = "row-chosen";
+          chosen.textContent = "Selected";
+          kicker.appendChild(chosen);
+
+          var desc = document.createElement("span");
+          desc.className = "row-desc";
+          desc.textContent = item.when;
+          right.appendChild(kicker);
+          right.appendChild(desc);
+
+          btn.appendChild(left);
+          btn.appendChild(right);
+
+          btn.addEventListener("click", function () {
+            state.slug = slug;
+            copyStatus.classList.remove("is-err");
+            copyStatus.textContent = "";
+            render();
+          });
+          btn.addEventListener("pointerenter", function () { setLeaning(true); });
+          btn.addEventListener("pointerleave", function () { setLeaning(false); });
+          btn.addEventListener("focus", function () { setLeaning(true); });
+          btn.addEventListener("blur", function () { setLeaning(false); });
+
+          li.appendChild(btn);
+          grid.appendChild(li);
+        });
+      }
+
+      function copyText(text, label) {
+        copyStatus.classList.remove("is-err");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyStatus.textContent = "Copied " + label + ".";
+          }, function () {
+            fallbackCopy(text, label);
+          });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        var prev = sourceBox.value;
+        sourceBox.value = text;
+        sourceBox.focus();
+        sourceBox.select();
+        try {
+          document.execCommand("copy");
+          copyStatus.textContent = "Copied " + label + ".";
+        } catch (e) {
+          copyStatus.classList.add("is-err");
+          copyStatus.textContent = "Select the text in the box below and press Ctrl+C or Cmd+C.";
+        }
+        if (prev !== text) {
+          setTimeout(function () {
+            render();
+          }, 1200);
+        }
+      }
+
+      function render() {
+        btnIcons.setAttribute("aria-pressed", String(state.mode === "icons"));
+        btnPlain.setAttribute("aria-pressed", String(state.mode === "plain"));
+        renderRows();
+
+        var item = PAYLOADS[state.slug];
+        var isPlain = state.mode === "plain";
+        var sampleKey = state.slug === "start-here" ? "intent-mirror" : state.slug;
+        var sampleMeta = PAYLOADS[sampleKey];
+
+        previewVisual.textContent = isPlain ? sampleMeta.preview_plain : sampleMeta.preview_icon;
+        previewSpoken.textContent = isPlain ? sampleMeta.preview_sr_plain : sampleMeta.preview_sr_icon;
+
+        selectedName.textContent = item.title;
+        selectedSummary.textContent = item.summary;
+        sourceBox.value = isPlain ? item.plain : item.icons;
+
+        if (item.is_prompt) {
+          zipLink.style.display = "none";
+        } else {
+          zipLink.style.display = "inline-flex";
+          var suffix = isPlain ? "-plain.zip" : "-icons.zip";
+          zipLink.href = "https://github.com/KRichshed/ToolShed/releases/latest/download/" + state.slug + suffix;
+          zipLink.textContent = isPlain ? "Download plain .zip for Claude / ChatGPT" : "Download .zip for Claude / ChatGPT";
+        }
+
+        var parts = ["bash", "./skills/install-skills.sh"];
+        if (state.tool !== "claude") parts.push("--tool " + state.tool);
+        if (isPlain) parts.push("--plain");
+        if (!item.is_prompt) parts.push("--skill " + state.slug);
+        cliCmd.textContent = "";
+        parts.forEach(function (part, idx) {
+          if (idx > 0) cliCmd.appendChild(document.createTextNode(" "));
+          var span = document.createElement("span");
+          span.className = "tok";
+          span.textContent = part;
+          cliCmd.appendChild(span);
+        });
+      }
+
+      btnIcons.addEventListener("click", function () {
+        state.mode = "icons";
+        copyStatus.classList.remove("is-err");
+        copyStatus.textContent = "";
+        render();
+      });
+      btnPlain.addEventListener("click", function () {
+        state.mode = "plain";
+        copyStatus.classList.remove("is-err");
+        copyStatus.textContent = "";
+        render();
+      });
+      cliSelect.addEventListener("change", function () {
+        state.tool = cliSelect.value;
+        render();
+      });
+      document.getElementById("copy-skill-btn").addEventListener("click", function () {
+        var item = PAYLOADS[state.slug];
+        copyText(state.mode === "plain" ? item.plain : item.icons, item.title + " (" + state.mode + ")");
+      });
+      document.getElementById("copy-sample-btn").addEventListener("click", function () {
+        var item = PAYLOADS[state.slug];
+        copyText(item.sample, "sample input for " + item.title);
+      });
+      document.getElementById("copy-cli-btn").addEventListener("click", function () {
+        copyText(cliCmd.textContent, "terminal install command");
+      });
+
+      syncThemeUI();
+      render();
+    })();
+  </script>
+</body>
+</html>

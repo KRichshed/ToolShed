@@ -2,7 +2,7 @@
 
 **Skill:** [`skills/claim-to-chart/`](../skills/claim-to-chart/README.md)  
 **Author:** Kimberly Richards (`@KRichshed`)  
-**Status:** v0.3.0
+**Status:** v0.4.0
 
 ---
 
@@ -22,9 +22,9 @@ I wanted a skill that acts like a careful research helper and a calm chart desig
 
 The biggest change in this skill is the pause between Step 2 and Step 3. When you give the skill a claim without your own numbers, it searches for a public source. That can be a peer-reviewed paper, a government report, or a named industry study.
 
-Once it finds a source, it stops. It shows you the exact title, date, link, and numbers. Then it asks whether that source fits what you mean before it builds the chart.
+Once it finds a source, it checks the verdict. If the numbers are `Verified` and clear, it draws the chart cleanly. If the claim is `Adjusted` or `Disputed`, it stops with a **Claim Card** first and waits for your pick before drawing.
 
-What if no honest public data exists for your claim? Instead of guessing or making up a stat, the skill switches to a **Claim Card**. A Claim Card frames your idea as a clear test statement. It names the gap in plain words and suggests one small way to measure it yourself. That way, you never walk into a room with a fake chart on your slide.
+What if no honest public data exists, or you are offline? Instead of guessing or making up a stat, the skill stops at a **Claim Card** and draws zero charts. A Claim Card frames your idea as a clear test statement. It names the gap in plain words and suggests one small way to measure it yourself. That way, you never walk into a room with a fake chart on your slide.
 
 ### 2. Pick the simplest chart that fits the data
 
@@ -38,11 +38,9 @@ It skips 3D bars, dual-axis lines, and pie charts with more than three slices. T
 
 Every chart the skill makes comes in three parts so you can use it anywhere.
 
-First, you get a **Mermaid block** that renders inside GitHub, Notion, or markdown notes. It includes an `accTitle`, an `accDescr`, and an `**In words:**` summary right underneath for screen readers.
+First, you get at least one **portable visual** that fits your tool. That can be a **Mermaid block** (with `accTitle`, `accDescr`, and an `**In words:**` summary underneath) or a clean **SVG or HTML chart** with a `<title>` and `<desc>` tag, direct labels, and a source caption at the bottom. If you do not pass your own brand colours, it falls back to a calm warm paper, indigo, pool, and lime palette (`>= 7:1` ink contrast).
 
-Second, you get a **clean SVG file** with a `<title>` and `<desc>` tag, clear labels, and a source caption at the bottom. If you do not pass your own brand colours, it falls back to the warm cream, ink, and teal palette from my ToolShed tokens.
-
-Third, you get a **short markdown table** of the raw numbers. Anyone can check the maths or copy the values into a sheet.
+Second, you get a **short markdown table** of the raw numbers. Anyone can check the maths or copy the values into a sheet.
 
 ---
 

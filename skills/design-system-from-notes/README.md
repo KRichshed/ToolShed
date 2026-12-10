@@ -49,15 +49,15 @@ flowchart LR
 
 ## How to use it
 
-### Step 1. Copy the instructions
+### Step 1. Choose visual icons or plain text
 
-Open [SKILL.md](SKILL.md). Click the **Copy raw file** button near the top right of the file (two overlapping squares).
+Open [SKILL.md](SKILL.md) for headings with one small icon, or [the plain-text file](../../dist/plain/design-system-from-notes/SKILL.md) for zero emojis. Click **Copy raw file** near the top right, or copy in one click on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/).
 
 ### Step 2. Give them to your AI tool
 
-[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini and ChatGPT.
+[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini, ChatGPT, and coding tools.
 
-In a hurry? Start a new chat, paste the instructions in as your first message and send it. Then carry on in the next message. This works in any AI tool.
+In a hurry? Start a new chat, paste the instructions in as your first message and send it. The tool says `"Ready."` and waits for your reference. This works in any AI tool.
 
 ### Step 3. Share your picture
 
@@ -69,7 +69,7 @@ Look at the sample tile. Check the labels: *measured*, *estimated* or *substitut
 
 ### Step 5. Make your things
 
-Ask for what you need. If you want something new, like a warning colour, ask it to add that to the design system first.
+Reply `"yes"` to build matching assets, or `"yes + code"` if you also want `tokens.json` and `:root` CSS. If you need a new colour later, add it to the system first.
 
 ## What the mini design system looks like
 
@@ -103,9 +103,9 @@ White text on pool cyan or lime (both fail contrast). Avoid raw primary yellow.
 
 | Text on background | Ratio | Target | Status |
 |---|---|---|---|
-| Ink `#1C1D38` on Paper `#FBF7EC` | 15.0:1 | >= 4.5:1 | Pass (7:1) |
-| Ink `#1C1D38` on Pool `#52CFDE` | 8.8:1 | >= 4.5:1 | Pass (7:1) |
-| Ink `#1C1D38` on Lime `#D2EE63` | 12.6:1 | >= 4.5:1 | Pass (7:1) |
+| Ink `#1C1D38` on Paper `#FBF7EC` | 15.0:1 | >= 7:1 | Pass |
+| Ink `#1C1D38` on Pool `#52CFDE` | 8.8:1 | >= 7:1 | Pass |
+| Ink `#1C1D38` on Lime `#D2EE63` | 12.6:1 | >= 7:1 | Pass |
 
 **Typography:**
 
@@ -247,6 +247,13 @@ Ideas, not promises:
 - Quick colour-blindness simulation for accent pairings.
 
 ## Questions
+
+<details>
+<summary><b>Can I turn off the emojis?</b></summary>
+
+Yes. Copy [the plain-text file](../../dist/plain/design-system-from-notes/SKILL.md) or switch to Plain text on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/). You can also type `"plain text"` in chat at any time.
+
+</details>
 
 <details>
 <summary><b>Which AI tools does it work with?</b></summary>

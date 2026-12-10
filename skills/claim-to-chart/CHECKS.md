@@ -15,14 +15,14 @@ For each check, copy the input into your tool and compare what comes back.
 
 - **Given:** A rambling voice transcript that confuses people who tried a tool once (92%) with people who use it daily (46%).
 - **When:** You send the transcript to your AI tool.
-- **Then:** The tool returns an Adjusted verdict. It separates trial users from daily users. It explains the confusion in plain words. It charts both bars with direct labels.
+- **Then:** The tool returns an Adjusted verdict. It separates trial users from daily users. It explains the confusion in plain words. It pauses to confirm the Claim card before charting both bars.
 - **Status:** not run.
 
 ## Check 3: Failure case (internet rumour with no primary source)
 
 - **Given:** A common blog statistic with no evidence: "84% of website redesigns fail within six months".
 - **When:** You ask the tool to verify the source and draw a chart.
-- **Then:** The tool returns a Not found verdict. It explains that the trail ends at dead links. It advises you not to draw a chart.
+- **Then:** The tool returns a Not found verdict and a Claim card. It explains that the trail ends at dead links. It stops and draws zero charts.
 - **Status:** not run.
 
 ## Check 4: Disputed data (conflicting studies on project failure rates)

@@ -2,7 +2,7 @@
 
 **Skill:** [`skills/design-system-from-notes/`](../skills/design-system-from-notes/README.md)  
 **Author:** Kimberly Richards (`@KRichshed`)  
-**Status:** v0.3.0
+**Status:** v0.4.0
 
 ---
 
@@ -26,15 +26,13 @@ Next, it pulls out six core colour roles: main background, card surface, main in
 
 Body text (`ink-primary`) on both backgrounds must hit at least **7:1 (AAA)**. Muted captions (`ink-muted`) and accents (`accent-primary`) must hit at least **4.5:1 (AA)**. If you use the accent colour for small text links, it aims for **7:1**.
 
-What happens if a colour from your photo falls short? The skill does not throw your mood away. Instead, it keeps the same hue and warmth. It nudges the lightness up or down until the contrast passes. Then it shows you both the raw swatch and the tuned hex code so you can see why it changed.
+What happens if a colour from your photo falls short? The skill does not throw your mood away. Instead, it keeps the same hue and warmth. It nudges the lightness up or down until the contrast passes. Then it shows both the raw swatch and the tuned hex code. That way you see why it changed. If a tool has no calculator to check the exact maths, it marks the pair `*estimated contrast*`. Nothing pretends to be an exact score.
 
 ### 2. Named tokens instead of mystery hex codes
 
-Rather than giving you a list of unnamed colours like `blue-500` or `grey-200`, the skill groups each value by the **job it does**. It covers surfaces, ink, accents, status colours (`success`, `warning`, `danger`), a 5-step type scale in `rem`, and a base-4 spacing scale.
+Rather than giving you mystery colour names like `blue-500` or `grey-200`, the skill names each value by its **job**. It covers surfaces, ink, accents, and status colours (`success`, `warning`, `danger`). It also sets a 5-step type scale in `rem` and a base-4 spacing scale.
 
-Every token comes in two copy-ready blocks. First, you get a **`tokens.json` block** that follows the [W3C Design Tokens Group (DTCG)](https://tr.designtokens.org/format/) structure (`$value`, `$type`, `$description`). You can drop this file straight into Figma or a build tool later.
-
-Second, you get a **`:root` CSS block** with plain custom variables (`--bg-primary`, `--ink-primary`, `--space-4`). It also bakes in a `@media (prefers-reduced-motion: reduce)` rule from day one.
+It leads with the readable hex guide and a specimen card. You can use them in slides or Figma right away. Want starter code too? Say `"yes + code"`. You then get a `tokens.json` block matching the [W3C DTCG format](https://tr.designtokens.org/format/) and a `:root` CSS block with `@media (prefers-reduced-motion: reduce)`.
 
 ### 3. The five anti-bloat guardrails
 
@@ -50,8 +48,8 @@ Here is how a standard prompt compares with **Design System from Notes** across 
 
 | Starting input | Standard prompt without this skill | With Design System from Notes |
 | :--- | :--- | :--- |
-| **A photo of a warm desk and a cream notebook** | Picks low-contrast tan text on beige, or outputs `#FFFFFF` and `#3B82F6`. | Keeps the warm cream surface (`#FBF7EC`), deepens the ink to pass `7:1` contrast, and shows each ratio. |
-| **Three mood words** (*"calm, tactile, warm"*) | Gives a vague list of hex codes and font names with no sizes or spacing. | Outputs a full `README.md` guide, a `tokens.json` file, a `:root` CSS block, and a visual SVG card. |
+| **A photo of a warm desk and a cream notebook** | Picks low-contrast tan text on beige, or outputs `#FFFFFF` and `#3B82F6`. | Samples your warm cream surface directly, deepens the ink to pass `7:1` contrast, and labels each check. |
+| **Three mood words** (*"calm, tactile, warm"*) | Gives a vague list of hex codes and font names with no sizes or spacing. | Outputs a clear token guide and specimen preview first, plus optional `tokens.json` and CSS on `"yes + code"`. |
 | **A brand colour that is too bright for text** | Uses the bright colour for links and buttons anyway, making text hard to read. | Keeps the bright swatch for large badges, and makes a darker shade for text that meets `>= 4.5:1`. |
 
 ---

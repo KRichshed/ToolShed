@@ -51,15 +51,15 @@ flowchart LR
 
 You don't need to be technical. If you can copy and paste, you can do this.
 
-### Step 1. Copy the instructions
+### Step 1. Choose visual icons or plain text
 
-Open [SKILL.md](SKILL.md). Near the top right of the file there's a button with two overlapping squares, called **Copy raw file**. Click it. The whole file is now copied.
+Open [SKILL.md](SKILL.md) for headings with one small icon, or [the plain-text file](../../dist/plain/intent-mirror/SKILL.md) for zero emojis. Click **Copy raw file** near the top right (two overlapping squares), or copy in one click on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/).
 
 ### Step 2. Give them to your AI tool
 
-[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini and ChatGPT.
+[How to add a skill](../how-to-add-a-skill.md) has steps for Claude, Google Gemini, ChatGPT, and coding tools. Not sure where to start? Paste [`prompts/start-here.md`](../../prompts/start-here.md) first.
 
-In a hurry? Start a new chat, paste the instructions in as your first message and send it. Then send your brain dump as the next message. This works in any AI tool.
+In a hurry? Start a new chat, paste the instructions in as your first message and send it. The tool says `"Ready."` and waits for your brain dump. This works in any AI tool.
 
 ### Step 3. Do your brain dump
 
@@ -94,31 +94,34 @@ Here is a worked example with a messy voice note from testing (made-up demo data
 
 **What came back:**
 
-> **🪞 What you want**\
+> ### 🪞 What you want
 > Put together the slides for "the board thing" using the quarterly numbers, and make them "less boring than last time".
 >
-> **🎯 Goals**
+> ### 🎯 Goals
 >
 > - Build the board slides with the quarterly numbers
 > - Make them look "less boring than last time"
-> - Feed the cat (that one's yours, now)
 >
-> **⚠️ Constraints**
+> ### ⚠️ Constraints
 >
 > - Audience is the board
 > - Someone (not Gem) asked for the numbers
 >
-> **✋ Assuming**
+> ### ✋ Assuming
 >
 > - Due Thursday. You said "Thursday" before you corrected "sliders" to "slides".
 > - Same content shape as last time, with a fresher look.
 >
-> **❓ Decide**
+> ### ❓ Decide
 >
 > 1. Numbers: last quarter (default) / the quarter before / both, side by side
 > 2. Scope: restyle last deck with new numbers (default) / new deck from scratch
 >
-> **➡️ Next step**\
+> ### 🅿️ Parked
+>
+> - Feed the cat (yours to do offline).
+>
+> ### ➡️ Next step
 > Draft a slide-by-slide outline with gaps marked for the numbers, plus a visual direction that's less boring than last time.
 >
 > Reply yes to go with the defaults, pick (e.g. 1B), or tell me what's off.
@@ -309,13 +312,17 @@ It's a small test: one AI, one run each, marked by me. You can also read our [wr
 
 Ideas, not promises:
 
-- **Screen reader mode:** screen readers read emoji names out loud, like "mirror" and "bullseye". An option for plain headings would make the mirror easier to listen to.
-- **A short version** for AI tools with small instruction boxes.
-- **Spot life admin:** "The cat needs feeding" landed in Goals. It should go in Parked as a reminder for you.
 - **Listen mode:** a mirror short enough to hear on a voice assistant.
 - **Test with more people,** with and without ADHD, and with more real voice notes.
 
 ## Questions
+
+<details>
+<summary><b>Can I turn off the emojis?</b></summary>
+
+Yes. Copy [the plain-text file](../../dist/plain/intent-mirror/SKILL.md) or switch to Plain text on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/). In any chat, you can also type `"plain text"` at any time.
+
+</details>
 
 <details>
 <summary><b>Which AI tools does it work with?</b></summary>
