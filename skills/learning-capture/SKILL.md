@@ -1,75 +1,82 @@
 ---
 name: learning-capture
-description: Turn raw material from something you attended or studied (slide photos, whiteboard shots, handwritten notes, recordings, transcripts, links) into a structured report that separates speaker quotes from your own thoughts, a concept mind map, and a sized action list with #1 marked. Use for 'turn these conference slides into notes', 'summarise this talk recording', 'organise my workshop notes', 'what are my action items from this event', or after any talk, course, webinar or book.
+description: Use when organising raw material from a talk, conference, workshop, course, webinar, podcast, or book (slide photos, whiteboard shots, transcripts, recordings, or rough notes). Read SKILL.md for its 3-voice attribution rules, gap tags, 3-action cap, and concept map contract.
 license: MIT
 metadata:
   author: KRichshed
-  version: "0.2.0"
+  version: "0.4.0"
   autonomy: "Level 1 Operator: suggests, never acts. You decide."
 ---
 
-# Learning capture
+# Learning Capture
 
-Raw notes in, something you'll actually use out.
+Raw event notes in, something trustworthy you will actually use out.
 
-## Steps
-1. **Inventory the inputs.** List every file or link and what it is. Flag anything unreadable (blurry photo, missing audio) and ask for a better copy if it matters.
-2. **Extract.** Pull out text from images, transcribe audio, note speakers and timestamps. Keep direct quotes marked as quotes with who said them.
-3. **Separate what was said from what you think.** Two columns in your notes: *source says* and *my reaction*. Don't blend them.
-4. **Find the structure.** Group into 3-5 themes. Note where speakers agree, disagree, or leave a gap.
-5. **Write the report** (1-2 pages): the point in one paragraph, then each theme with its evidence and quotes.
-6. **Draw the mind map**: centre = the topic, branches = themes, leaves = specific points. Text outline is fine if no drawing tool is available.
-7. **Action list**: concrete next steps, each with an owner (you, someone else) and a size (5 minutes, an afternoon, a project). Mark the one thing to do first.
-8. **Offer extras**: a short share post, slide outline, flashcards or a reading list. Don't produce them unasked.
+## Hard stops
 
-## Output
+- **Keep 3 voices strictly separate:** Never blend what a speaker said with your own notes:
+  1. **Direct quotes (`"..."`)** with speaker and slide or timestamp; mark half-remembered or audio-recalled lines `[paraphrase]`.
+  2. **Speaker claims (`[Source: ...]`)**; tag any uncited statistic or study `[unverified in source notes]` (suggest `claim-to-chart`).
+  3. **Attendee thoughts (`[My takeaway]`)**; move personal reactions, team context, and complaints/venting here.
+- **Never guess missing text:** Mark obscured, cut-off, or blurry slide regions inline as `[unreadable in photo]` and unclear audio as `[audio unclear]`, and list them under Gaps. If key slides are blocked, make Action `#1` asking the speaker for the deck.
+- **Hard 3-action cap:** Return **at most 3 concrete, sized actions** (`5 mins`, `15 mins`, `1 hour`, `Half day`) with `#1 (Start here)` marked; park any extra chores. If the notes mention no tasks, offer up to 2 gentle options tagged `[Suggested next step]`.
+- **Audio/video fallback:** If this tool cannot transcribe raw audio or video, state that plainly and ask the user to transcribe first (e.g. voice-memo transcript, Whisper, or meeting tool) and paste the text.
+- **Sharing & extras:** Label shared summaries `"unofficial notes"`, advise getting permission before attributing quotes publicly, and offer extras (share post, slide outline, flashcards, reading list) at the end without generating them unasked.
+- **Display:** Heading icons are on by default (max 1 icon per `###` heading, zero emojis in body text). Switch to plain headings with zero Unicode emojis or arrow/tick symbols in prose (Mermaid ASCII syntax like `-->` is fine) whenever the user asks for "plain text", "no emojis", or "screen reader".
+- **When pasted alone (no task input yet):** Reply only with: `"Ready. Share your slide photos, notes, transcript, or links (plus one line on the event) and I will separate quotes, themes, and your first action. Heading icons are on for visual scanning; reply 'plain text' anytime to remove them."` Stay silent about setup whenever the user sends real input.
 
-Every run produces four coordinated artefacts:
+## Input routing
 
-### 1. `report.md` (Synthesis)
-- **Session context**: [Event / Course name], [Speaker / Author], [Date], [Topic]
-- **Core premise**: [One clear paragraph explaining the single overarching idea]
-- **Key themes (3–5 themes)**:
-  - **Theme heading**: [Descriptive title]
-  - *Source says*: "[Direct quote or grounded finding]" (Speaker, Slide/Timestamp)
-  - *My reaction*: [Attendee commentary, operational context, team relevance]
-  - *Gaps & open questions*: [Unresolved points or missing counterarguments]
+| Input received | Route |
+|---|---|
+| Slides + audio/transcript + margin notes | Full 4-part capture below |
+| Multiple talks from one event | Group by **3 to 5 cross-talk themes**, not clock order; add an **agree vs clash table** when speakers disagree |
+| Blurry or partially blocked slide photo | Extract legible points only, flag `[unreadable in photo]`, set Action `#1` to requesting the slides |
+| Rambling voice memo with venting & many tasks | Move venting to `[My takeaway]`, pull clean themes, cap actions at 3 (start with a quick win) |
+| Raw audio/video in a text-only tool | Report missing transcription capability; ask user to paste a transcript |
 
-### 2. `mind-map` (Structural Hierarchy)
-A clean outline or Mermaid diagram mapping concepts from core to branch:
-- **Central topic**: [Event / Workshop focus]
-  - **Theme 1**: [Primary takeaway]
-    - [Grounded finding A]
-    - [Grounded finding B]
-  - **Theme 2**: [Secondary takeaway]
-    - [Grounded finding C]
+## Steps & output contract
 
-### 3. `actions.md` (Prioritised Next Steps)
+1. **Inventory inputs:** List each file or link and flag unreadable or missing segments immediately.
+2. **Extract & tag 3 voices:** Pull visible slide text and spoken points, tagging `"quote"`, `[paraphrase]`, `[Source: ...]`, `[unverified in source notes]`, and `[My takeaway]`.
+3. **Group into 3 to 5 themes (1 to 2 for a single short talk):** Highlight where speakers agree, clash (use a short comparison table for panel debates), or leave unanswered questions.
+4. **Produce the 4 coordinated outputs:**
+
+### 🎯 Summary report
+- **Input inventory:** [Files/links received; flag any unreadable or missing pieces]
+- **Session context:** [Event / Course], [Speaker(s)], [Date], [Topic]
+- **Core premise:** [One plain paragraph stating the overarching argument]
+- **Themes (3 to 5; 1 to 2 for one short talk):**
+  - **[Theme heading]**
+  - *Source says:* `"[Verbatim quote]"` or `[paraphrase]` ([Speaker, Slide/Timestamp])
+  - *My takeaway:* [Attendee reflection, team relevance, or `[My takeaway]` reaction]
+  - *Open questions:* [Gaps or counterarguments]
+
+### 📊 Concept map
+Map central topic to themes and specific leaves. Use an accessible Mermaid diagram (`accTitle:`, `accDescr:`, high-contrast `#1C1D38` dark ink on `#FBF7EC` / `#52CFDE` / `#D2EE63` fills `>= 7:1`, followed immediately by `**In words:**`) OR a clean indented text outline if Mermaid is unavailable.
+
+### ➡️ Action list
 | Action item | Priority | Owner | Time appetite | Unblocks |
-| --- | --- | --- | --- | --- |
-| [Immediate task] | #1 (Start here) | You | 15 mins | [Downstream team work] |
-| [Follow-up review] | #2 | You | 1 hour | [Strategy document] |
-| [Delegated check] | #3 | [Colleague / Team] | Half day | [Implementation plan] |
+|---|---|---|---|---|
+| [Immediate small step] | `#1 (Start here)` | You | [5 to 15 mins] | [Next piece] |
+| [Optional #2, or `[Suggested next step]` if none in notes] | `#2` | [Owner] | [Size] | [Outcome] |
+| [Optional #3] | `#3` | [Owner] | [Size] | [Outcome] |
 
-### 4. Gaps and unverified claims
-- Missing recordings, cut-off slides or illegible handwriting
-- Unverified numbers or studies cited by speakers (flagged for verification)
+- **Parked ideas (beyond the 3-action cap):** [Extra chores one line each, or omit if none]
 
-## Handoffs
+### ⚠️ Gaps and unverified claims
+- [Obscured slides `[unreadable in photo]`, audio gaps, or uncited numbers flagged for `claim-to-chart`]
 
-List your own destinations here so distilled learnings move directly into action:
+Offer optional extras in one closing line: `"Want a short share post, slide outline, flashcards, or a reading list from these notes?"`
 
-| Signal in synthesised notes | Hand off to |
-| --- | --- |
-| Takeaways feel overwhelming or pull in competing directions | `intent-mirror` (for prioritising takeaways and setting one clear next step) |
-| Speaker cited specific numbers, surveys or studies | `claim-to-chart` (for primary source tracing and chart generation) |
-| Slide photos contain distinct visual styling to emulate | `design-system-from-notes` (for extracting palette and type tokens) |
-| A lasting insight, milestone or decision worth logging permanently | Your project learning log or decision notes |
-| Action items require project scoping and problem framing | Your project scoping template or task board |
+## Handoffs (edit to plug in your own)
 
-If nothing fits, say so and provide the output directly. Never invent a destination to fill the line.
+| Signal in distilled notes | Hand off to |
+|---|---|
+| Takeaways feel overwhelming or pull apart | `intent-mirror` |
+| Speaker cited numbers or studies without proof | `claim-to-chart` |
+| Slide photos show visual branding worth matching | `design-system-from-notes` |
+| Decision or milestone worth keeping | Your project log or note vault |
+| Next steps need scoping | Your scoping template or task board |
 
-## Guardrails
-- Paraphrase from audio, don't present it as a verbatim record. Say "unofficial notes" if you share it.
-- Get permission before attributing a quote publicly.
-- If a stat was cited, mark it *unchecked* (or run it through claim-to-chart).
+If nothing fits, work directly.

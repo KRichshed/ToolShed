@@ -1,6 +1,8 @@
 # Intent mirror: why I built it and what changed
 
-The skill lives in [`skills/intent-mirror/SKILL.md`](../skills/intent-mirror/SKILL.md).
+**Skill:** [`skills/intent-mirror/`](../skills/intent-mirror/README.md)  
+**Author:** Kimberly Richards (`@KRichshed`)  
+**Status:** v0.4.0
 
 ## What it does
 
@@ -67,9 +69,18 @@ I ran seven test inputs through the old and new versions side by side: a ramblin
 
 One model, one run each, graded by me. Treat it as a sanity check.
 
+## What changed in version 0.4.0
+
+I rebuilt the skill so smaller models and CLI tools never miss the rules:
+
+- **Hard stops first.** The mirror gate and zero-tool rule sit right near the top.
+- **No tool leak.** Offline chores go straight to `Parked`. The tool never touches files or searches before you say yes.
+- **Icons plus plain mirror.** Small visual icons stay for quick scanning, with a clean `dist/plain/` build when you need zero emojis.
+- **Compact size.** The whole file stays well under 8,000 bytes so tools with strict tail limits load every word.
+
 ## Use it yourself
 
-Copy [`skills/intent-mirror/SKILL.md`](../skills/intent-mirror/SKILL.md) into whatever AI tool you use. Fill in the Handoffs table with your own tools or templates, then try it on your messiest voice note.
+Copy [`skills/intent-mirror/SKILL.md`](../skills/intent-mirror/SKILL.md) (or its plain build in [`dist/plain/intent-mirror/SKILL.md`](../dist/plain/intent-mirror/SKILL.md)) into any AI tool, or open the [Workbench](../site/index.html). Fill in the Handoffs table with your own tools or templates, then try it on your messiest voice note.
 
 ## Sources and credits
 

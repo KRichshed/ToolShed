@@ -8,7 +8,7 @@ For each check, attach the image to your tool and compare what comes back.
 
 - **Given:** A crisp photo of a keynote slide with dark text on warm paper.
 - **When:** You ask the tool to extract a mini design system.
-- **Then:** The tool returns a one-page token sheet with hex codes. It labels values as `*measured*` or `*estimated*`. It verifies that text contrast passes 7:1. It outputs a sample specimen tile.
+- **Then:** The tool samples hex codes directly from the slide, not preset colours. It labels values as `*measured*` or `*estimated*`. It checks that body text contrast reaches 7:1. It shows a sample specimen card.
 - **Status:** not run.
 
 ## Check 2: Messy input (phone photo with spotlight glare)

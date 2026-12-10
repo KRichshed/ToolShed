@@ -2,7 +2,7 @@
 
 **Skill:** [`skills/learning-capture/`](../skills/learning-capture/README.md)  
 **Author:** Kimberly Richards (`@KRichshed`)  
-**Status:** v0.3.0
+**Status:** v0.4.0
 
 ---
 
@@ -32,13 +32,13 @@ Third, **your own thoughts (`[My takeaway]`)** hold the questions, doubts, and i
 
 When people go to three or four talks in a day, the best insights usually live in the links *between* sessions. Two speakers might back up the same point, or one talk might challenge another. Instead of writing a play-by-play of each talk in clock order, the skill pulls out **3 to 5 core themes** across everything you shared.
 
-Under each theme, it pairs the big idea with the exact speaker quotes and slide notes that back it up. Then it draws a high-contrast Mermaid map (and an optional SVG card). A reader can scan the whole event in ten seconds before reading the detail.
+Under each theme, it pairs the big idea with the exact speaker quotes and slide notes that back it up. Then it draws a high-contrast Concept map (Mermaid or structured outline). A reader can scan the whole event in ten seconds before reading the detail.
 
 ### 3. Honest actions and open questions
 
 Most event summaries end with a fake list of ten huge projects nobody will ever start. **Learning Capture** ends with two small, honest blocks.
 
-The **Open questions & gaps** block lists what the speaker did not answer. It also notes what was cut off on a blurry slide photo. The **Concrete next steps** block lists one to three small actions pulled straight from your own notes, written as *Who / What / When*. If you did not mention any next steps in your notes, the skill offers two gentle ideas and marks them `[Suggested next step]`. They never look like promises you already made.
+The **Open questions & gaps** block lists what the speaker did not answer. It also marks `[unreadable in photo]` where text was blocked on a slide. The **Action list** block caps concrete steps at **three** sized actions, with `#1 (Start here)` marked. If you did not mention any next steps in your notes, the skill offers up to two gentle ideas tagged `[Suggested next step]`. They never look like promises you already made.
 
 ---
 

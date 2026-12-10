@@ -472,15 +472,14 @@ class TestSvgTextBoundariesAdversarial(unittest.TestCase):
                 checker.SKILLS_DIR = orig_skills
                 checker.EXPECTED_SVG_ASSETS = orig_assets
 
-    def test_svg_boundary_float_coordinate_gap(self):
-        """Adversarial check: note that x='750.5' fails regex r'x=[\"\\'](\\d+)[\"\\']'."""
+    def test_svg_boundary_float_coordinate_detected(self):
+        """Verify float x coordinates like x='750.5' are parsed and flagged on overflow."""
         with tempfile.TemporaryDirectory() as tmpdir:
             tmppath = Path(tmpdir)
             skill_dir = tmppath / "test-skill" / "assets"
             skill_dir.mkdir(parents=True)
             svg_file = skill_dir / "example-chart.svg"
 
-            # x has decimal point: 750.5
             float_x_svg = (
                 '<svg width="800" height="400">\n'
                 '<text x="750.5" font-size="20">Overflow text with float coord</text>\n'
@@ -496,8 +495,8 @@ class TestSvgTextBoundariesAdversarial(unittest.TestCase):
             checker.EXPECTED_SVG_ASSETS = {"test-skill": "assets/example-chart.svg"}
             try:
                 errs, _ = checker.check_svg_boundaries()
-                # Documenting this edge case: regex expects integer digits (\d+), so x="750.5" is skipped.
-                self.assertEqual(len(errs), 0, "Float x coordinate was unexpectedly parsed")
+                self.assertEqual(len(errs), 1, "Float x coordinate overflow should be caught")
+                self.assertIn("est_end=1080 > 780", errs[0])
             finally:
                 checker.REPO = orig_repo
                 checker.SKILLS_DIR = orig_skills
@@ -688,6 +687,55 @@ class TestSubprocessCliAdversarial(unittest.TestCase):
         self.assertIn("Readability Metrics:", res.stdout)
         self.assertIn("FKGL=", res.stdout)
         self.assertIn("ASL=", res.stdout)
+
+
+class TestV04PortabilityAndRegistryAdversarial(unittest.TestCase):
+    """Tests for v0.4.0 portability invariants, registry parity, build_dist, and privacy filters."""
+
+    def test_build_dist_check_passes_and_plain_is_zero_emoji(self):
+        """tools/build_dist.py --check must exit 0 and dist/plain must have zero emojis or arrow/tick symbols."""
+        build_script = REPO / "tools" / "build_dist.py"
+        res = subprocess.run(
+            [sys.executable, str(build_script), "--check"],
+            capture_output=True, text=True, cwd=str(REPO)
+        )
+        self.assertEqual(res.returncode, 0, f"build_dist --check failed:\n{res.stdout}\n{res.stderr}")
+        for skill in checker.discover_skills():
+            plain_file = REPO / "dist" / "plain" / skill / "SKILL.md"
+            self.assertTrue(plain_file.is_file(), f"Missing plain build for {skill}")
+            leftover = checker.EMOJI_OR_SYMBOL_RE.findall(plain_file.read_text(encoding="utf-8"))
+            self.assertEqual(leftover, [], f"{plain_file} still contains symbols: {leftover}")
+
+    def test_registry_parity_and_portability_budgets(self):
+        """All skills match tools/registry.yaml, fit under 8000 bytes, and place Hard stops <= 1500B."""
+        reg = checker.load_registry()
+        self.assertEqual(sorted(reg.get("skills", {}).keys()), checker.discover_skills())
+        for skill in checker.discover_skills():
+            errs, warns = checker.check_skill_portability(skill)
+            self.assertEqual(errs, [], f"{skill} failed portability checks: {errs}")
+            self.assertEqual(warns, [], f"{skill} exceeded target byte budget: {warns}")
+
+    def test_generic_local_path_and_personal_email_privacy_patterns(self):
+        """Verify generic local paths and personal emails are flagged by BANNED_WORDS_PATTERN."""
+        sensitive = [
+            "/Users/alice/projects/secret",
+            "/home/bob/notes.md",
+            r"C:\Users\charlie\Desktop",
+            "person@gmail.com",
+            "user@outlook.com",
+        ]
+        for sample in sensitive:
+            with self.subTest(sample=sample):
+                self.assertIsNotNone(
+                    checker.BANNED_WORDS_PATTERN.search(sample),
+                    f"Privacy filter missed {sample!r}",
+                )
+        for safe in ["https://example.com/user/alice", "~/.claude/skills", "./.agents/skills"]:
+            with self.subTest(safe=safe):
+                self.assertIsNone(
+                    checker.BANNED_WORDS_PATTERN.search(safe),
+                    f"Privacy filter falsely flagged {safe!r}",
+                )
 
 
 if __name__ == "__main__":

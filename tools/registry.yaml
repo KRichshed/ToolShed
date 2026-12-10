@@ -1,0 +1,127 @@
+# Central drift-prevention registry for ToolShed skills.
+# Keeps skills/<slug>/ free of extra config files while enforcing parity in CI.
+
+schema_version: 1
+
+icon_lexicon:
+  - icon: "🪞"
+    role: "Core reflection"
+    plain_label: "What you want"
+  - icon: "🔍"
+    role: "Source or visual check"
+    plain_label: "Claim or source check"
+  - icon: "🎯"
+    role: "Goals, themes, or design system"
+    plain_label: "Goals or core output"
+  - icon: "📊"
+    role: "Evidence, chart, map, or audit"
+    plain_label: "Evidence or visual"
+  - icon: "⚠️"
+    role: "Constraints, gaps, caveats, or avoid list"
+    plain_label: "Limits and gaps"
+  - icon: "✋"
+    role: "Cheap assumptions"
+    plain_label: "Assuming"
+  - icon: "❓"
+    role: "Decisions or confirmation gate"
+    plain_label: "Decide"
+  - icon: "🅿️"
+    role: "Parked items or offline errands"
+    plain_label: "Parked"
+  - icon: "➡️"
+    role: "Next step or actions"
+    plain_label: "Next step"
+
+plain_symbol_replacements:
+  "← start here": "(start here)"
+  "←": "<-"
+  "→": "->"
+  "✓": "[Done]"
+
+skills:
+  intent-mirror:
+    version: "0.4.0"
+    svg_asset: "assets/example-mirror.svg"
+    max_skill_bytes: 7200
+    hard_stops_max_offset: 1500
+    summary: "Plays back your messy thoughts in under 200 words and waits for your OK before acting."
+    must_contain_in_skill:
+      - "Hard stops"
+      - "Parked"
+      - "200 words"
+      - "60 words"
+      - "plain text"
+      - "Overwhelm"
+      - "Heard"
+    must_not_contain_in_skill: []
+    must_not_contain_in_docs:
+      - "Screen reader mode"
+      - "Spot life admin"
+
+  claim-to-chart:
+    version: "0.4.0"
+    svg_asset: "assets/example-chart.svg"
+    max_skill_bytes: 7200
+    hard_stops_max_offset: 1500
+    summary: "Checks where a statistic came from, gives an honest verdict, then builds an accessible chart."
+    must_contain_in_skill:
+      - "Hard stops"
+      - "Not found"
+      - "do not draw a chart"
+      - "Claim card"
+      - "paywall"
+      - "7:1"
+      - "accTitle"
+      - "plain text"
+    must_not_contain_in_skill: []
+    must_not_contain_in_docs:
+      - "teal palette"
+
+  design-system-from-notes:
+    version: "0.4.0"
+    svg_asset: "assets/example-specimen.svg"
+    max_skill_bytes: 7200
+    hard_stops_max_offset: 1500
+    summary: "Pulls colours and fonts from a photo, slide, or mood words into a 7:1 contrast-checked system."
+    must_contain_in_skill:
+      - "Hard stops"
+      - "7:1"
+      - "4.5:1"
+      - "hue"
+      - "measured"
+      - "estimated"
+      - "substitute"
+      - "estimated contrast"
+      - "Do not use"
+      - "tokens.json"
+      - "plain text"
+    must_not_contain_in_skill:
+      - "#FBF7EC"
+      - "#1C1D38"
+      - "#52CFDE"
+      - "#D2EE63"
+      - "#9E0147"
+      - "#848499"
+      - "#FF8F5E"
+      - "Bricolage Grotesque"
+      - "JetBrains Mono"
+    must_not_contain_in_docs:
+      - "aim for WCAG AA: 4.5:1"
+
+  learning-capture:
+    version: "0.4.0"
+    svg_asset: "assets/example-map.svg"
+    max_skill_bytes: 7200
+    hard_stops_max_offset: 1500
+    summary: "Turns event slides, photos, and notes into a source-separated report, map, and 3-item action list."
+    must_contain_in_skill:
+      - "Hard stops"
+      - "[paraphrase]"
+      - "[My takeaway]"
+      - "[unreadable in photo]"
+      - "[Suggested next step]"
+      - "#1 (Start here)"
+      - "accTitle"
+      - "plain text"
+    must_not_contain_in_skill: []
+    must_not_contain_in_docs: []

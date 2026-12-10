@@ -40,12 +40,10 @@ import unittest
 REPO = Path(__file__).resolve().parents[1]
 SKILLS_DIR = REPO / "skills"
 
-STANDALONE_SKILLS = [
-    "claim-to-chart",
-    "design-system-from-notes",
-    "intent-mirror",
-    "learning-capture",
-]
+sys.path.insert(0, str(REPO / "tools"))
+import check_skills as checker
+
+STANDALONE_SKILLS = checker.discover_skills()
 
 LEGACY_TEAL_CODES = ["#d5f7f2", "#1aa898", "#0a7068"]
 

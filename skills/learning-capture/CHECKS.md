@@ -29,5 +29,5 @@ For each check, attach your notes or files and compare what comes back.
 
 - **Given:** A long audio transcript mixing personal complaints, three talk summaries, and eighteen potential tasks.
 - **When:** You ask the tool to pull out the key learnings.
-- **Then:** The tool moves complaints to personal reflections. It extracts clean talk themes. It trims tasks down to three sized actions, with a quick win marked as "#1 Start here".
+- **Then:** The tool keeps quotes and `[paraphrase]` separate from `[My takeaway]`. It pulls out clean talk themes. It caps actions at three items, with one marked `#1 (Start here)` or `[Suggested next step]`.
 - **Status:** not run.

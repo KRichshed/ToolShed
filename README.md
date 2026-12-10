@@ -1,22 +1,25 @@
 # ToolShed
 
-Plain-English AI skills, prompts, and agents for people starting out. Built to be accessible, inclusive, and easy to get started with.
+**Good AI work starts with clear inputs.** ToolShed is a growing kit of plain-English AI skills you can copy into any AI tool today.
+
+Plain English. Honest limits. Your hands stay on the wheel. Built by [Richshed](https://richshed.com).
 
 ## New here?
 
-Welcome to ToolShed. Everything here is made for people getting started with AI and skills, not only established professionals. Here are three clear paths to start:
+Welcome to ToolShed. Everything here works for people starting out with AI, in any chat app or coding tool. Choose a path:
 
-1. **Copy a skill:** Head to [`skills/`](skills/) to find focused tools ready to use today. Copy one file into Claude, ChatGPT, or Google Gemini and start chatting.
-2. **Read the stories:** Visit [`notes/`](notes/) to see why each skill was made, how it was tested, and what I learned along the way.
-3. **Learn how a repo works:** Read our plain-English [GLOSSARY.md](GLOSSARY.md) to learn repo words with everyday pictures. Then see [How to add a skill](skills/how-to-add-a-skill.md) for quick setup steps.
+1. **Try the Workbench:** Open the [ToolShed Workbench](https://krichshed.github.io/ToolShed/) to switch between visual heading icons and plain text headings, then copy a skill in one click. Or open [`prompts/start-here.md`](prompts/start-here.md), click **Copy raw file**, and paste it into any AI chat for three quick questions.
+2. **Copy a skill:** Head to [`skills/`](skills/) for skills with visual heading icons, or [`dist/plain/`](dist/plain/) for zero-emoji plain text. Paste one into Claude, ChatGPT, or Google Gemini and start chatting.
+3. **Read the stories:** Visit [`notes/`](notes/) to see why each skill was made, how it was tested, and what changed along the way.
+4. **Learn how GitHub works:** Read our plain-English [GLOSSARY.md](GLOSSARY.md) to learn GitHub words with everyday pictures. Then see [How to add a skill](skills/how-to-add-a-skill.md) for quick setup steps.
 
 Need help or want to suggest an idea? Read [CONTRIBUTING.md](CONTRIBUTING.md) to ask questions without needing Git commands.
 
 ## Why these skills exist
 
-The skills in this shed are not trying to be flashy. Everything I publish here is written to be more accessible and inclusive. Each skill uses plain English, clear diagrams, and honest examples so you can get started with the practice of using AI skills without overwhelm.
+Each skill stays calm and clear. You get plain English, honest gaps, and real examples so you can build steady AI habits without noise.
 
-You stay in control at every turn. Each tool suggests, and you make every final decision.
+You stay in control at every turn. Each tool suggests, and you make every final call.
 
 ## How prompts, skills, and agents fit together
 

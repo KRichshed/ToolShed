@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Check standalone skills against KRichshed v2 standards, accessibility, and readability.
+"""Check standalone skills against KRichshed v2 standards, accessibility, portability, and readability.
 
 Usage:
   python3 tools/check_skills.py             # verify all standalone skills and READMEs
   python3 tools/check_skills.py <skill>     # verify single skill (e.g. claim-to-chart)
-  python3 tools/check_skills.py --verbose   # print detailed readability metrics
+  python3 tools/check_skills.py --verbose   # print detailed readability metrics and byte budgets
 
 Exit code 0 means all checks passed. Exit code 1 means one or more checks failed.
 """
@@ -26,14 +26,12 @@ except ImportError:
 REPO = Path(__file__).resolve().parents[1]
 SKILLS_DIR = REPO / "skills"
 NOTES_DIR = REPO / "notes"
-STANDALONE_SKILLS = ["claim-to-chart", "design-system-from-notes", "intent-mirror", "learning-capture"]
+REGISTRY_PATH = REPO / "tools" / "registry.yaml"
+DIST_PLAIN_DIR = REPO / "dist" / "plain"
+SITE_INDEX = REPO / "site" / "index.html"
 
-EXPECTED_SVG_ASSETS = {
-    "claim-to-chart": "assets/example-chart.svg",
-    "design-system-from-notes": "assets/example-specimen.svg",
-    "intent-mirror": "assets/example-mirror.svg",
-    "learning-capture": "assets/example-map.svg",
-}
+EMOJI_OR_SYMBOL_RE = re.compile(r"[\U0001F100-\U0001FAFF\u2600-\u27BF\uFE0F←→✓]")
+EMOJI_TOKEN_RE = re.compile(r"[\U0001F100-\U0001FAFF\u2600-\u27BF]\uFE0F?|\uFE0F|[←→✓]")
 
 LEGACY_TEAL_CODES = ["#d5f7f2", "#1aa898", "#0a7068"]
 KRICHSHED_V2_REGISTER = [
@@ -42,7 +40,11 @@ KRICHSHED_V2_REGISTER = [
 ]
 
 BANNED_WORDS_PATTERN = re.compile(
-    r"\b(compliant|guaranteed|on track|synthesized|standalone skill|standalone skills|four standalone|Co-Authored-By|Generated with|kind-team|kind team|kind workforce|kind-chief-of-staff|kind-product-manager|kind-content-designer|kind-qa-tester|kind-accessibility-specialist|kind-delivery-manager|kind-red-team|kind-security-specialist|kind-ux-designer|kind-ui-designer|kind-motion-designer|kind-marketing-comms|kind-learning-log)\b|/Users/kimberly|plugins/kind-team|\.claude-plugin",
+    r"\b(compliant|guaranteed|on track|synthesized|standalone skill|standalone skills|four standalone|Co-Authored-By|Generated with|kind-team|kind team|kind workforce|kind-chief-of-staff|kind-product-manager|kind-content-designer|kind-qa-tester|kind-accessibility-specialist|kind-delivery-manager|kind-red-team|kind-security-specialist|kind-ux-designer|kind-ui-designer|kind-motion-designer|kind-marketing-comms|kind-learning-log)\b"
+    r"|plugins/kind-team|\.claude-plugin"
+    r"|(?<![A-Za-z0-9._-])/(?:Users|home)/[A-Za-z0-9._-]+"
+    r"|[A-Za-z]:\\Users\\[A-Za-z0-9._-]+"
+    r"|\b[A-Za-z0-9._%+-]+@(?:gmail|yahoo|hotmail|outlook)\.com\b",
     re.IGNORECASE,
 )
 
@@ -72,6 +74,44 @@ AMERICAN_TO_AUS = {
 }
 
 
+def load_registry() -> Dict:
+    """Load tools/registry.yaml if present."""
+    reg_path = REPO / "tools" / "registry.yaml"
+    if not reg_path.is_file():
+        return {}
+    return yaml.safe_load(reg_path.read_text(encoding="utf-8")) or {}
+
+
+def discover_skills(skills_dir: Path | None = None) -> List[str]:
+    """Discover standalone skill slugs dynamically from skills/*/SKILL.md."""
+    root = skills_dir or SKILLS_DIR
+    if not root.is_dir():
+        return []
+    return sorted(p.parent.name for p in root.glob("*/SKILL.md") if p.is_file())
+
+
+STANDALONE_SKILLS = discover_skills()
+
+
+def _load_expected_svg_assets() -> Dict[str, str]:
+    reg = load_registry()
+    assets: Dict[str, str] = {}
+    for slug, cfg in (reg.get("skills") or {}).items():
+        if isinstance(cfg, dict) and cfg.get("svg_asset"):
+            assets[slug] = str(cfg["svg_asset"])
+    if assets:
+        return assets
+    return {
+        "claim-to-chart": "assets/example-chart.svg",
+        "design-system-from-notes": "assets/example-specimen.svg",
+        "intent-mirror": "assets/example-mirror.svg",
+        "learning-capture": "assets/example-map.svg",
+    }
+
+
+EXPECTED_SVG_ASSETS = _load_expected_svg_assets()
+
+
 def count_syllables(word: str) -> int:
     """Estimate syllable count for a word using vowel-group heuristics."""
     word = word.lower().strip()
@@ -99,17 +139,11 @@ def count_syllables(word: str) -> int:
 
 def extract_prose(text: str) -> str:
     """Extract readable prose from markdown, stripping code, tables, and markup."""
-    # Remove code blocks
     text = re.sub(r"```[\s\S]*?```", "", text)
-    # Remove inline code
     text = re.sub(r"`[^`]+`", "", text)
-    # Remove HTML tags, keep text inside
     text = re.sub(r"<[^>]+>", " ", text)
-    # Remove images
     text = re.sub(r"!\[[^\]]*\]\([^\)]+\)", "", text)
-    # Remove markdown link URLs, keep anchor text
     text = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", text)
-    # Remove markdown tables
     lines = []
     for line in text.splitlines():
         trimmed = line.strip()
@@ -149,7 +183,7 @@ def calculate_readability(text: str) -> Tuple[float, float, int, int]:
 
 
 def check_skill_frontmatter(skill_name: str) -> List[str]:
-    """Verify 6-field YAML frontmatter and Handoffs section in SKILL.md."""
+    """Verify 6-field YAML frontmatter, SDO description, and Handoffs section in SKILL.md."""
     errors = []
     skill_file = SKILLS_DIR / skill_name / "SKILL.md"
     if not skill_file.is_file():
@@ -167,14 +201,25 @@ def check_skill_frontmatter(skill_name: str) -> List[str]:
     except yaml.YAMLError as exc:
         return [f"SKILL.md frontmatter YAML error: {exc}"]
 
-    # 6 standard fields verification
-    if fm.get("name") != skill_name:
-        errors.append(f"frontmatter 'name' is {fm.get('name')!r}, expected {skill_name!r}")
+    name_val = fm.get("name")
+    if name_val != skill_name:
+        errors.append(f"frontmatter 'name' is {name_val!r}, expected {skill_name!r}")
+    if not re.match(r"^[a-z0-9]+(?:-[a-z0-9]+)*$", str(name_val or "")) or len(str(name_val or "")) > 64:
+        errors.append(f"frontmatter 'name' must be lowercase hyphenated <= 64 chars, got {name_val!r}")
+
     desc = str(fm.get("description", "")).strip()
     if not desc:
         errors.append("frontmatter 'description' is empty")
-    elif len(desc) > 1024:
-        errors.append(f"frontmatter 'description' length ({len(desc)}) exceeds 1024 chars")
+    else:
+        if len(desc) > 1024:
+            errors.append(f"frontmatter 'description' length ({len(desc)}) exceeds 1024 chars")
+        if not (desc.startswith("Use when") or desc.startswith("Triggers")):
+            errors.append("frontmatter 'description' should begin with 'Use when' or 'Triggers'")
+        if "SKILL.md" not in desc:
+            errors.append("frontmatter 'description' must point to SKILL.md contract")
+        if re.search(r"\b(I|we)\b", desc, re.IGNORECASE) or "you will" in desc.lower():
+            errors.append("frontmatter 'description' must avoid first-person or workflow summary phrasing")
+
     if fm.get("license") != "MIT":
         errors.append(f"frontmatter 'license' must be 'MIT', got {fm.get('license')!r}")
 
@@ -186,17 +231,91 @@ def check_skill_frontmatter(skill_name: str) -> List[str]:
             errors.append(f"metadata 'author' must be 'KRichshed', got {meta.get('author')!r}")
         version = str(meta.get("version", ""))
         if not re.match(r"^\d+\.\d+\.\d+$", version):
-            errors.append(f"metadata 'version' must be valid semver (e.g. 0.2.0), got {version!r}")
+            errors.append(f"metadata 'version' must be valid semver (e.g. 0.4.0), got {version!r}")
+        reg = load_registry()
+        reg_version = ((reg.get("skills") or {}).get(skill_name) or {}).get("version")
+        if reg_version and version != str(reg_version):
+            errors.append(f"metadata 'version' ({version}) disagrees with tools/registry.yaml ({reg_version})")
         autonomy = str(meta.get("autonomy", ""))
         if "Level 1 Operator" not in autonomy:
             errors.append(f"metadata 'autonomy' must state Level 1 Operator boundaries, got {autonomy!r}")
 
-    # Body handoffs check
     body = parts[2]
     if not re.search(r"#+\s*Handoffs", body) and "Handoffs" not in body:
         errors.append("SKILL.md missing 'Handoffs' section or table")
 
     return errors
+
+
+def check_skill_portability(skill_name: str) -> Tuple[List[str], List[str]]:
+    """Verify byte limits, Hard stops placement, Handoffs placement, icon lexicon, and registry parity."""
+    errors: List[str] = []
+    warnings: List[str] = []
+
+    skill_file = SKILLS_DIR / skill_name / "SKILL.md"
+    if not skill_file.is_file():
+        return [f"missing SKILL.md in skills/{skill_name}"], warnings
+
+    text = skill_file.read_text(encoding="utf-8")
+    raw_bytes = len(text.encode("utf-8"))
+    reg = load_registry()
+    reg_skill = (reg.get("skills") or {}).get(skill_name) or {}
+
+    max_warn = int(reg_skill.get("max_skill_bytes", 7200))
+    if raw_bytes > 8000:
+        errors.append(f"SKILL.md exceeds 8000-byte Codex tail truncation limit ({raw_bytes} bytes)")
+    elif raw_bytes > max_warn:
+        warnings.append(f"skills/{skill_name}/SKILL.md is {raw_bytes} bytes (target <= {max_warn} bytes)")
+
+    hard_stops_limit = int(reg_skill.get("hard_stops_max_offset", 1500))
+    hs_match = re.search(r"^##\s+Hard stops\b", text, re.MULTILINE)
+    if not hs_match:
+        errors.append("SKILL.md missing '## Hard stops' heading")
+    else:
+        hs_offset = len(text[: hs_match.start()].encode("utf-8"))
+        if hs_offset > hard_stops_limit:
+            errors.append(f"'## Hard stops' starts at byte {hs_offset}, exceeds limit {hard_stops_limit}")
+
+    h2_headings = re.findall(r"^##\s+(.+)$", text, re.MULTILINE)
+    if not h2_headings or not h2_headings[-1].startswith("Handoffs"):
+        errors.append(f"'## Handoffs' must be the final H2 section in SKILL.md (found tail: {h2_headings[-1] if h2_headings else 'none'!r})")
+
+    if "\u2014" in text:
+        errors.append("SKILL.md contains an em dash (\\u2014); use punctuation or colons instead")
+    if "../" in text:
+        errors.append("SKILL.md contains relative '../' link (must be self-contained)")
+    if re.search(r"\$\{?CLAUDE_", text):
+        errors.append("SKILL.md contains tool-specific CLAUDE env variable")
+    if re.search(r"[A-Za-z0-9_]+\\[A-Za-z0-9_]+", text):
+        errors.append("SKILL.md contains Windows backslash path")
+
+    for req in reg_skill.get("must_contain_in_skill", []) or []:
+        if req not in text:
+            errors.append(f"SKILL.md missing required registry token/phrase: {req!r}")
+
+    text_lower = text.lower()
+    for banned in reg_skill.get("must_not_contain_in_skill", []) or []:
+        if banned.lower() in text_lower:
+            errors.append(f"SKILL.md contains forbidden anchored value: {banned!r}")
+
+    approved_icons = [e["icon"] for e in (reg.get("icon_lexicon") or []) if "icon" in e]
+    allowed_symbols = set(approved_icons) | {"←", "→", "✓"}
+
+    for line_no, line in enumerate(text.splitlines(), 1):
+        found = EMOJI_TOKEN_RE.findall(line)
+        if not found:
+            continue
+        is_h3 = line.startswith("### ")
+        for sym in found:
+            if sym not in allowed_symbols:
+                errors.append(f"SKILL.md:{line_no} uses unapproved emoji/symbol {sym!r}")
+        line_icons = [ic for ic in found if ic in approved_icons]
+        if is_h3 and len(line_icons) > 1:
+            errors.append(f"SKILL.md:{line_no} has {len(line_icons)} heading icons (max 1)")
+        if not is_h3 and line_icons:
+            errors.append(f"SKILL.md:{line_no} uses heading icon {line_icons[0]!r} outside a ### heading")
+
+    return errors, warnings
 
 
 def check_skill_readme(skill_name: str) -> List[str]:
@@ -208,7 +327,6 @@ def check_skill_readme(skill_name: str) -> List[str]:
 
     text = readme_path.read_text(encoding="utf-8")
 
-    # Required template sections
     required_sections = [
         "## What it does",
         "## How it works",
@@ -225,23 +343,17 @@ def check_skill_readme(skill_name: str) -> List[str]:
         if sec not in text:
             errors.append(f"README.md missing section: {sec!r}")
 
-    # Check for worked example section
-    has_worked_example = any(h in text for h in [
+    worked_headers = [
         "## What you'll get back",
         "## What the mirror looks like",
         "## What the verdict and chart look like",
         "## What the mini design system looks like",
-    ])
-    if not has_worked_example:
+    ]
+    if not any(h in text for h in worked_headers):
         errors.append("README.md missing worked example section (e.g. '## What you'll get back')")
     else:
         worked_found = False
-        for h in [
-            "## What you'll get back",
-            "## What the mirror looks like",
-            "## What the verdict and chart look like",
-            "## What the mini design system looks like",
-        ]:
+        for h in worked_headers:
             if h in text:
                 m = re.search(rf"{re.escape(h)}([\s\S]*?)(?:\n##\s+|$)", text)
                 if m and "|" in m.group(1):
@@ -250,7 +362,6 @@ def check_skill_readme(skill_name: str) -> List[str]:
         if not worked_found:
             errors.append("README.md worked example section must include an explanation table")
 
-    # Check for details examples under More examples
     more_examples_match = re.search(r"## More examples([\s\S]*?)## Tips", text)
     if more_examples_match:
         examples_block = more_examples_match.group(1)
@@ -260,7 +371,6 @@ def check_skill_readme(skill_name: str) -> List[str]:
     else:
         errors.append("could not parse 'More examples' section between '## More examples' and '## Tips'")
 
-    # Check for similar skills comparison table
     similar_match = re.search(r"## Similar skills([\s\S]*?)## What's in this folder", text)
     if similar_match:
         similar_block = similar_match.group(1)
@@ -269,7 +379,6 @@ def check_skill_readme(skill_name: str) -> List[str]:
     else:
         errors.append("could not parse 'Similar skills' section")
 
-    # Check SVG asset existence and embedding
     expected_svg = EXPECTED_SVG_ASSETS.get(skill_name)
     if expected_svg:
         svg_path = SKILLS_DIR / skill_name / expected_svg
@@ -283,7 +392,6 @@ def check_skill_readme(skill_name: str) -> List[str]:
             has_quotes = bool(re.search(r'["“”\'‘’]|&quot;|&apos;', svg_content))
             if (has_numbers or has_quotes) and "EXAMPLE" not in svg_content:
                 errors.append(f"visual asset {expected_svg} contains numbers or quotes but is missing required 'EXAMPLE' label")
-        # Check embed in README
         svg_filename = Path(expected_svg).name
         embed_match = re.search(rf"!\[([^\]]*)\]\([^)]*{re.escape(svg_filename)}[^)]*\)", text)
         if not embed_match:
@@ -299,7 +407,6 @@ def check_skill_readme(skill_name: str) -> List[str]:
             if len(alt_text) <= 10:
                 errors.append(f"README.md SVG embed has insufficient alt text (<= 10 chars): {alt_text!r}")
 
-    # Check companion notes link
     note_link_pattern = rf"\[.*?\]\((?:\.\./\.\./)?notes/{re.escape(skill_name)}\.md(?:#[^\)]*)?\)"
     if not re.search(note_link_pattern, text):
         errors.append(f"README.md does not link to companion note 'notes/{skill_name}.md'")
@@ -324,12 +431,10 @@ def check_mermaid(file_path: Path) -> List[str]:
         if "accDescr:" not in b:
             errors.append(f"Mermaid diagram #{i} in {file_path.name} missing 'accDescr:'")
 
-        # In words check
         following_text = text[end_pos : end_pos + 400]
         if "**In words:**" not in following_text:
             errors.append(f"Mermaid diagram #{i} in {file_path.name} missing following '**In words:**' summary")
 
-        # Colour registers and nodes
         b_upper = b.upper()
         pool_count = b_upper.count("#52CFDE")
         if pool_count != 1:
@@ -339,7 +444,6 @@ def check_mermaid(file_path: Path) -> List[str]:
         if "✓" not in b:
             errors.append(f"Mermaid diagram #{i} in {file_path.name} missing outcome tick mark '✓'")
 
-        # Text colour and contrast: #1C1D38 required for >= 7:1 contrast
         if "#1C1D38" not in b_upper:
             errors.append(f"Mermaid diagram #{i} in {file_path.name} missing text/stroke colour #1C1D38 (required for >= 7:1 contrast)")
         if "COLOR:#FFFFFF" in b_upper.replace(" ", "") or "COLOR:#FFF" in b_upper.replace(" ", ""):
@@ -361,19 +465,49 @@ def check_no_legacy_teal() -> List[str]:
     return errors
 
 
+def check_doc_drift(skill_name: str) -> List[str]:
+    """Verify skill README, CHECKS, and companion note stay free of stale retired doc strings."""
+    errors: List[str] = []
+    reg = load_registry()
+    reg_skill = (reg.get("skills") or {}).get(skill_name) or {}
+    stale_phrases = reg_skill.get("must_not_contain_in_docs", []) or []
+
+    doc_paths = [
+        SKILLS_DIR / skill_name / "README.md",
+        SKILLS_DIR / skill_name / "CHECKS.md",
+        NOTES_DIR / f"{skill_name}.md",
+    ]
+    for dp in doc_paths:
+        if not dp.is_file():
+            continue
+        lower = dp.read_text(encoding="utf-8").lower()
+        for phrase in stale_phrases:
+            if phrase.lower() in lower:
+                errors.append(f"stale phrase {phrase!r} found in {dp.relative_to(REPO)}")
+
+    reg_ver = reg_skill.get("version")
+    note_file = NOTES_DIR / f"{skill_name}.md"
+    if reg_ver and note_file.is_file():
+        note_text = note_file.read_text(encoding="utf-8")
+        if f"**Status:** v{reg_ver}" not in note_text:
+            errors.append(f"{note_file.relative_to(REPO)} missing synced status '**Status:** v{reg_ver}'")
+    return errors
+
+
 def check_notes() -> List[str]:
-    """Verify companion notes existence and bidirectional link integrity."""
+    """Verify companion notes existence, bidirectional link integrity, and stale phrasing."""
     errors = []
+    skills = discover_skills() or STANDALONE_SKILLS
     readme = NOTES_DIR / "README.md"
     if not readme.is_file():
         errors.append("missing notes/README.md")
     else:
         text = readme.read_text(encoding="utf-8")
-        for s in STANDALONE_SKILLS:
+        for s in skills:
             if f"{s}.md" not in text:
                 errors.append(f"notes/README.md missing link to {s}.md")
 
-    for s in STANDALONE_SKILLS:
+    for s in skills:
         note_file = NOTES_DIR / f"{s}.md"
         if not note_file.is_file():
             errors.append(f"missing companion note: notes/{s}.md")
@@ -381,16 +515,21 @@ def check_notes() -> List[str]:
             c = note_file.read_text(encoding="utf-8")
             if f"skills/{s}/SKILL.md" not in c and f"skills/{s}" not in c:
                 errors.append(f"notes/{s}.md does not link to its skill: skills/{s}/SKILL.md")
+            if "teal palette" in c.lower():
+                errors.append(f"notes/{s}.md references retired 'teal palette'")
     return errors
 
 
 def check_banned_terms(skill_name: str | None = None) -> List[str]:
-    """Scan markdown prose and SVG text for banned terms."""
+    """Scan markdown prose, SVG text, prompts, registry, and site HTML for banned terms."""
     errors = []
     targets: List[Path] = []
     if skill_name:
         targets.extend(SKILLS_DIR.glob(f"{skill_name}/**/*.md"))
         targets.extend(SKILLS_DIR.glob(f"{skill_name}/**/*.svg"))
+        plain_md = REPO / "dist" / "plain" / skill_name / "SKILL.md"
+        if plain_md.is_file():
+            targets.append(plain_md)
     else:
         for r_file in ["README.md", "CONTRIBUTING.md", "GLOSSARY.md", "CHANGELOG.md"]:
             p = REPO / r_file
@@ -402,13 +541,19 @@ def check_banned_terms(skill_name: str | None = None) -> List[str]:
         docs_dir = REPO / "docs"
         if docs_dir.is_dir():
             targets.extend(docs_dir.glob("**/*.md"))
-        for extra_dir in ["agents", "prompts"]:
+        for extra_dir in ["agents", "prompts", "dist/plain"]:
             ed = REPO / extra_dir
             if ed.is_dir():
                 targets.extend(ed.glob("**/*.md"))
         assets_dir = REPO / "assets"
         if assets_dir.is_dir():
             targets.extend(assets_dir.glob("**/*.svg"))
+        reg_file = REPO / "tools" / "registry.yaml"
+        if reg_file.is_file():
+            targets.append(reg_file)
+        site_html = REPO / "site" / "index.html"
+        if site_html.is_file():
+            targets.append(site_html)
 
     for target in targets:
         if not target.is_file():
@@ -427,6 +572,10 @@ def check_australian_spelling(file_path: Path) -> List[str]:
     if not file_path.is_file():
         return []
     text = file_path.read_text(encoding="utf-8")
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) == 3:
+            text = parts[2]
     prose = re.sub(r"```[\s\S]*?```", "", text)
     prose = re.sub(r"`[^`]+`", "", prose)
     prose = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", prose)
@@ -436,6 +585,60 @@ def check_australian_spelling(file_path: Path) -> List[str]:
     for pattern, aus in AMERICAN_TO_AUS.items():
         for m in re.finditer(pattern, prose, re.IGNORECASE):
             errors.append(f"American spelling {m.group(0)!r} found in {file_path.relative_to(REPO)} (expected {aus!r})")
+    return errors
+
+
+def check_prompts() -> List[str]:
+    """Verify onboarding prompt exists and satisfies formatting constraints."""
+    errors: List[str] = []
+    prompts_dir = REPO / "prompts"
+    start_here = prompts_dir / "start-here.md"
+    if not start_here.is_file():
+        return ["missing prompts/start-here.md onboarding concierge"]
+    text = start_here.read_text(encoding="utf-8")
+    if "\u2014" in text:
+        errors.append("prompts/start-here.md contains an em dash (\\u2014)")
+    for marker in ("1.", "2.", "3."):
+        if marker not in text:
+            errors.append(f"prompts/start-here.md missing numbered step {marker!r}")
+    return errors
+
+
+def check_workbench_and_plain_dist() -> List[str]:
+    """Verify dist/plain/ has zero emojis/symbols and matches site/index.html via build_dist."""
+    errors: List[str] = []
+    build_script = REPO / "tools" / "build_dist.py"
+    if not build_script.is_file():
+        return ["missing tools/build_dist.py"]
+
+    sys_path_added = False
+    tools_dir = str(build_script.parent)
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+        sys_path_added = True
+    try:
+        import build_dist
+        outputs, _manifest_hash = build_dist.build_targets()
+    finally:
+        if sys_path_added and tools_dir in sys.path:
+            sys.path.remove(tools_dir)
+
+    for out_path, expected in outputs.items():
+        rel = out_path.relative_to(REPO)
+        if not out_path.is_file():
+            errors.append(f"missing generated file: {rel} (run: python3 tools/build_dist.py)")
+            continue
+        actual = out_path.read_text(encoding="utf-8")
+        if actual != expected:
+            errors.append(f"stale generated file: {rel} (run: python3 tools/build_dist.py)")
+        if out_path.suffix == ".md":
+            leftover = EMOJI_OR_SYMBOL_RE.findall(actual)
+            if leftover:
+                errors.append(f"{rel} contains emojis or unstripped symbols: {sorted(set(leftover))}")
+        if out_path.name == "index.html":
+            if "<!DOCTYPE html>" not in actual or "toolshed-manifest-sha256:" not in actual:
+                errors.append(f"{rel} missing DOCTYPE or manifest SHA-256 stamp")
+
     return errors
 
 
@@ -472,11 +675,9 @@ def check_social_preview() -> List[str]:
 
     content = svg_path.read_text(encoding="utf-8")
 
-    # Dimensions check
     if 'width="1280"' not in content or 'height="640"' not in content or 'viewBox="0 0 1280 640"' not in content:
         errors.append("assets/social-preview.svg missing required dimensions (width=1280, height=640, viewBox='0 0 1280 640')")
 
-    # Accessibility tags: role="img", aria-labelledby, title, desc
     if 'role="img"' not in content:
         errors.append("assets/social-preview.svg missing role='img'")
     if 'aria-labelledby=' not in content:
@@ -486,7 +687,6 @@ def check_social_preview() -> List[str]:
     if not re.search(r'<desc\s+id=["\']desc["\']>[^<]+</desc>', content):
         errors.append("assets/social-preview.svg missing <desc id='desc'> tag with content")
 
-    # Colours: All hex codes must belong to KRichshed v2 register and no legacy teals
     krichshed_v2_upper = [c.upper() for c in KRICHSHED_V2_REGISTER]
     hex_colors = re.findall(r'#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b', content)
     for h in hex_colors:
@@ -496,7 +696,6 @@ def check_social_preview() -> List[str]:
         if full_hex not in krichshed_v2_upper and full_hex != "#FFFFFF":
             errors.append(f"assets/social-preview.svg colour {full_hex} is outside KRichshed v2 register")
 
-    # Text boundaries [40, 1240]
     for m in re.finditer(r"<text\s+([^>]*?)>(.*?)</text>", content, re.DOTALL):
         attrs, text = m.group(1), m.group(2).strip()
         text_clean = html.unescape(re.sub(r"<[^>]+>", "", text))
@@ -523,7 +722,6 @@ def check_social_preview() -> List[str]:
             if left_x < 40 or right_x > 1240:
                 errors.append(f"assets/social-preview.svg: text {text_clean[:30]!r}... overflows bounds [40, 1240] (left={left_x:.1f}, right={right_x:.1f})")
 
-    # Contrast ratio >= 4.5:1
     rects = []
     for m in re.finditer(r"<rect\s+([^>]*?)/?>", content):
         attrs = m.group(1)
@@ -580,7 +778,7 @@ def check_svg_boundaries() -> Tuple[List[str], str]:
         for m in re.finditer(r"<text\s+([^>]*?)>(.*?)</text>", content, re.DOTALL):
             attrs, text = m.group(1), m.group(2).strip()
             text_clean = html.unescape(re.sub(r"<[^>]+>", "", text))
-            xm = re.search(r'x=["\'](\d+)["\']', attrs)
+            xm = re.search(r'x=["\']([\d\.]+)["\']', attrs)
             fsm = re.search(r'font-size=["\']([\d\.]+)["\']', attrs)
             anchor_m = re.search(r'text-anchor=["\'](\w+)["\']', attrs)
             if xm and fsm:
@@ -638,19 +836,30 @@ def check_front_door(require: bool = False) -> Tuple[List[str], str]:
 
 
 def check_all_readability(verbose: bool) -> Tuple[List[str], Dict[str, Tuple[float, float, int, int]]]:
-    """Verify readability metrics across root README, skills/README, standalone skill READMEs, and front door."""
+    """Verify readability metrics across READMEs, CHECKS, prompts, notes, and front door."""
     errors = []
     metrics = {}
+    skills = discover_skills() or STANDALONE_SKILLS
     target_files = [
         REPO / "README.md",
         SKILLS_DIR / "README.md",
         SKILLS_DIR / "how-to-add-a-skill.md",
-        *[SKILLS_DIR / s / "README.md" for s in STANDALONE_SKILLS],
+        *[SKILLS_DIR / s / "README.md" for s in skills],
+        *[SKILLS_DIR / s / "CHECKS.md" for s in skills],
     ]
     for extra in ["GLOSSARY.md", "CONTRIBUTING.md"]:
         p = REPO / extra
         if p.is_file():
             target_files.append(p)
+
+    prompts_dir = REPO / "prompts"
+    if prompts_dir.is_dir():
+        for pf in sorted(prompts_dir.glob("*.md")):
+            target_files.append(pf)
+
+    plain_readme = REPO / "dist" / "plain" / "README.md"
+    if plain_readme.is_file():
+        target_files.append(plain_readme)
 
     notes_dir = REPO / "notes"
     if notes_dir.is_dir():
@@ -660,7 +869,9 @@ def check_all_readability(verbose: bool) -> Tuple[List[str], Dict[str, Tuple[flo
     docs_dir = REPO / "docs"
     if docs_dir.is_dir():
         for doc in ["LAUNCH-CHECKLIST.md", "SPECIALIST-AUDIT-REPORT.md", "NEXT-ROUND-SCOPE.md"]:
-            target_files.append(docs_dir / doc)
+            dp = docs_dir / doc
+            if dp.is_file():
+                target_files.append(dp)
 
     for f in target_files:
         if not f.is_file():
@@ -683,35 +894,50 @@ def main() -> None:
     parser.add_argument("--require-front-door", action="store_true", help="Enforce presence of all R4 front-door files and sections")
     args = parser.parse_args()
 
-    skills_to_check = [args.skill] if args.skill else STANDALONE_SKILLS
+    skills = discover_skills() or STANDALONE_SKILLS
+    skills_to_check = [args.skill] if args.skill else skills
     all_errors: List[str] = []
+    all_warnings: List[str] = []
 
     print("Checking standalone skills...")
 
     for skill in skills_to_check:
-        if skill not in STANDALONE_SKILLS:
-            sys.exit(f"Unknown standalone skill: {skill!r}. Must be one of {STANDALONE_SKILLS}")
+        if skill not in skills:
+            sys.exit(f"Unknown standalone skill: {skill!r}. Must be one of {skills}")
         fm_errs = check_skill_frontmatter(skill)
+        port_errs, port_warns = check_skill_portability(skill)
+        all_warnings.extend(port_warns)
         rm_errs = check_skill_readme(skill)
+        drift_errs = check_doc_drift(skill)
         readme_file = SKILLS_DIR / skill / "README.md"
+        skill_file = SKILLS_DIR / skill / "SKILL.md"
+        checks_file = SKILLS_DIR / skill / "CHECKS.md"
         mm_errs = check_mermaid(readme_file) if readme_file.is_file() else []
-        sp_errs = check_australian_spelling(readme_file) if readme_file.is_file() else []
+        sp_errs: List[str] = []
+        for sf in [skill_file, readme_file, checks_file]:
+            if sf.is_file():
+                sp_errs.extend(check_australian_spelling(sf))
         bt_errs = check_banned_terms(skill) if args.skill else []
 
-        skill_errs = fm_errs + rm_errs + mm_errs + sp_errs + bt_errs
+        skill_errs = fm_errs + port_errs + rm_errs + drift_errs + mm_errs + sp_errs + bt_errs
         status = "FAIL" if skill_errs else "ok"
-        print(f"skills/{skill}: {status}")
+        if args.verbose and skill_file.is_file():
+            sz = len(skill_file.read_bytes())
+            print(f"skills/{skill}: {status} (SKILL.md: {sz} bytes)")
+        else:
+            print(f"skills/{skill}: {status}")
+        for w in port_warns:
+            print(f"   warning: {w}")
         for e in skill_errs:
             print(f"   error: {e}")
         all_errors.extend(skill_errs)
 
     if args.skill:
-        # Check single skill readability
         skill_readme = SKILLS_DIR / args.skill / "README.md"
         if skill_readme.is_file():
             fkgl, asl, words, sents = calculate_readability(skill_readme.read_text(encoding="utf-8"))
             if args.verbose:
-                print(f"\nReadability Metrics:")
+                print("\nReadability Metrics:")
                 print(f"  {str(skill_readme.relative_to(REPO)):35}: FKGL={fkgl:5.2f} (<=6.5), ASL={asl:5.2f} (<=18.0), Words={words:4d}, Sents={sents:3d}")
             if fkgl > 6.5:
                 e = f"{skill_readme.relative_to(REPO)} FKGL={fkgl:.2f} exceeds limit of 6.5"
@@ -722,9 +948,7 @@ def main() -> None:
                 print(f"   error: {e}")
                 all_errors.append(e)
 
-    # Repository-level checks (when checking all skills)
     if not args.skill:
-        # Check diagrams in root and skills/ README
         for r in [REPO / "README.md", SKILLS_DIR / "README.md"]:
             if r.is_file():
                 rmm_errs = check_mermaid(r)
@@ -733,48 +957,62 @@ def main() -> None:
                         print(f"   error ({r.name}): {e}")
                     all_errors.extend(rmm_errs)
 
-        # Legacy teal check
         teal_errs = check_no_legacy_teal()
         if teal_errs:
             for e in teal_errs:
                 print(f"   error: {e}")
             all_errors.extend(teal_errs)
 
-        # Banned terms check across repository
         banned_errs = check_banned_terms()
         if banned_errs:
             for e in banned_errs:
                 print(f"   error: {e}")
             all_errors.extend(banned_errs)
 
-        # Australian spelling check across READMEs and docs
-        for rmd in [REPO / "README.md", SKILLS_DIR / "README.md"]:
-            if rmd.is_file():
-                rmd_sp_errs = check_australian_spelling(rmd)
-                if rmd_sp_errs:
-                    for e in rmd_sp_errs:
-                        print(f"   error ({rmd.name}): {e}")
-                    all_errors.extend(rmd_sp_errs)
-
+        spelling_targets = [
+            REPO / "README.md",
+            SKILLS_DIR / "README.md",
+            SKILLS_DIR / "how-to-add-a-skill.md",
+            SKILLS_DIR / "README-template.md",
+        ]
+        if (REPO / "prompts").is_dir():
+            spelling_targets.extend(sorted((REPO / "prompts").glob("*.md")))
+        if NOTES_DIR.is_dir():
+            spelling_targets.extend(sorted(NOTES_DIR.glob("*.md")))
+        if (REPO / "dist" / "plain").is_dir():
+            spelling_targets.extend(sorted((REPO / "dist" / "plain").glob("*/SKILL.md")))
         docs_dir = REPO / "docs"
         if docs_dir.is_dir():
             for doc in ["LAUNCH-CHECKLIST.md", "SPECIALIST-AUDIT-REPORT.md", "NEXT-ROUND-SCOPE.md"]:
                 dp = docs_dir / doc
                 if dp.is_file():
-                    dsp_errs = check_australian_spelling(dp)
-                    if dsp_errs:
-                        for e in dsp_errs:
-                            print(f"   error ({dp.name}): {e}")
-                        all_errors.extend(dsp_errs)
+                    spelling_targets.append(dp)
+        for sp_target in spelling_targets:
+            if sp_target.is_file():
+                sp_errs = check_australian_spelling(sp_target)
+                if sp_errs:
+                    for e in sp_errs:
+                        print(f"   error ({sp_target.name}): {e}")
+                    all_errors.extend(sp_errs)
 
-        # Social preview checks
+        prompt_errs = check_prompts()
+        if prompt_errs:
+            for e in prompt_errs:
+                print(f"   error: {e}")
+            all_errors.extend(prompt_errs)
+
+        dist_errs = check_workbench_and_plain_dist()
+        if dist_errs:
+            for e in dist_errs:
+                print(f"   error: {e}")
+            all_errors.extend(dist_errs)
+
         social_errs = check_social_preview()
         if social_errs:
             for e in social_errs:
                 print(f"   error (social-preview): {e}")
             all_errors.extend(social_errs)
 
-        # SVG text boundaries check & reporting
         svg_bound_errs, svg_status_msg = check_svg_boundaries()
         print(f"{svg_status_msg}")
         if svg_bound_errs:
@@ -782,7 +1020,6 @@ def main() -> None:
                 print(f"   error: {e}")
             all_errors.extend(svg_bound_errs)
 
-        # Front door checks
         fd_errs, fd_status_msg = check_front_door(require=args.require_front_door)
         print(f"{fd_status_msg}")
         if fd_errs:
@@ -790,14 +1027,12 @@ def main() -> None:
                 print(f"   error: {e}")
             all_errors.extend(fd_errs)
 
-        # Notes check
         note_errs = check_notes()
         if note_errs:
             for e in note_errs:
                 print(f"   error: {e}")
             all_errors.extend(note_errs)
 
-        # Readability check
         read_errs, metrics = check_all_readability(args.verbose)
         if args.verbose or read_errs:
             print("\nReadability Metrics:")
@@ -818,4 +1053,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

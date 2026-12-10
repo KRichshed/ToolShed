@@ -6,7 +6,9 @@ A skill is a text file of instructions. You load it into your AI tool once. Afte
 
 ## Skills made for getting started
 
-Every skill in `skills/` is written for people getting started with AI and skills, rather than established professionals. Each folder holds a plain-English `README.md` guide, a `CHECKS.md` test sheet, and a `SKILL.md` instruction file. You can copy one skill and use it today with zero setup.
+Every skill in `skills/` is written in plain English for people getting started with AI tools. Each folder holds a `README.md` guide, a `CHECKS.md` test sheet, and a `SKILL.md` file with visual heading icons. Need zero emojis for a screen reader? Grab the matching file in [`dist/plain/`](../dist/plain/) or toggle plain mode on the [ToolShed Workbench](https://krichshed.github.io/ToolShed/).
+
+Not sure where to start? Paste [`prompts/start-here.md`](../prompts/start-here.md) into any AI chat for three quick setup questions.
 
 ## Which skill do I need?
 
@@ -60,11 +62,12 @@ Each skill has its own folder with `README.md` to explain how it works, `CHECKS.
 
 ## How to use a skill
 
-To use any skill, you give its `SKILL.md` file to your AI tool.
+To use any skill, you give its `SKILL.md` file (or the plain version from [`dist/plain/`](../dist/plain/)) to your AI tool.
 
-- Follow [How to add a skill](how-to-add-a-skill.md) for step-by-step guides in Claude, Google Gemini, and ChatGPT.
-- Use `./skills/install-skills.sh` to copy the skills in this folder into Claude Code in one step.
-- In a hurry? Start a new chat, paste the text of `SKILL.md` as your first message, and send it. Then continue chatting as normal. This works in any tool.
+- **Fastest way:** Open the [ToolShed Workbench](https://krichshed.github.io/ToolShed/) to toggle visual icons or plain text and copy in one click.
+- Follow [How to add a skill](how-to-add-a-skill.md) for step-by-step guides in Claude, Google Gemini, ChatGPT, and coding tools.
+- In a hurry? Start a new chat, paste the text of `SKILL.md` as your first message, and send it. The AI replies with two short lines saying it is ready and waits for your input.
+- **Using a coding tool?** Open the Coding & Agent Tools toggle in [How to add a skill](how-to-add-a-skill.md) for the local installer script.
 
 ## Adding a new skill
 

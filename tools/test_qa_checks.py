@@ -15,10 +15,11 @@ import unittest
 
 REPO = Path(__file__).resolve().parents[1]
 SKILLS_DIR = REPO / "skills"
-STANDALONE_SKILLS = ["claim-to-chart", "design-system-from-notes", "intent-mirror", "learning-capture"]
 
 sys.path.insert(0, str(REPO / "tools"))
 import check_skills as checker
+
+STANDALONE_SKILLS = checker.discover_skills()
 
 
 class TestQAChecksStructureAndCoverage(unittest.TestCase):
@@ -217,6 +218,46 @@ class TestOneStepInstallerBundle(unittest.TestCase):
             )
             for skill in STANDALONE_SKILLS:
                 self.assertFalse((target / skill).exists(), f"{skill} should be removed")
+
+    def test_installer_multi_tool_plain_and_single_skill(self):
+        """Verify --tool agents, --tool all --plain, and repeatable --skill flags."""
+        import subprocess
+        import tempfile
+
+        installer = SKILLS_DIR / "install-skills.sh"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cwd = Path(tmpdir)
+
+            # 1. --tool agents installs into <cwd>/.agents/skills/
+            subprocess.run(
+                ["bash", str(installer), "--tool", "agents"],
+                cwd=str(cwd), capture_output=True, text=True, check=True
+            )
+            for skill in STANDALONE_SKILLS:
+                self.assertTrue((cwd / ".agents" / "skills" / skill / "SKILL.md").is_file())
+
+            # 2. --tool all --plain installs plain SKILL.md into both .claude and .agents
+            subprocess.run(
+                ["bash", str(installer), "--tool", "all", "--plain"],
+                cwd=str(cwd), capture_output=True, text=True, check=True
+            )
+            for root_name in (".claude", ".agents"):
+                for skill in STANDALONE_SKILLS:
+                    installed = cwd / root_name / "skills" / skill / "SKILL.md"
+                    self.assertTrue(installed.is_file())
+                    installed_text = installed.read_text(encoding="utf-8")
+                    plain_expected = (REPO / "dist" / "plain" / skill / "SKILL.md").read_text(encoding="utf-8")
+                    self.assertEqual(installed_text, plain_expected)
+                    self.assertEqual(checker.EMOJI_OR_SYMBOL_RE.findall(installed_text), [])
+
+            # 3. --skill intent-mirror --target DIR installs only one skill
+            single_dir = cwd / "single-target"
+            subprocess.run(
+                ["bash", str(installer), "--skill", "intent-mirror", "--target", str(single_dir)],
+                cwd=str(cwd), capture_output=True, text=True, check=True
+            )
+            self.assertTrue((single_dir / "intent-mirror" / "SKILL.md").is_file())
+            self.assertFalse((single_dir / "claim-to-chart").exists())
 
 
 if __name__ == "__main__":
