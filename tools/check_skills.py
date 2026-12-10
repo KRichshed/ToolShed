@@ -847,7 +847,7 @@ def check_all_readability(verbose: bool) -> Tuple[List[str], Dict[str, Tuple[flo
         *[SKILLS_DIR / s / "README.md" for s in skills],
         *[SKILLS_DIR / s / "CHECKS.md" for s in skills],
     ]
-    for extra in ["GLOSSARY.md", "CONTRIBUTING.md"]:
+    for extra in ["GLOSSARY.md", "CONTRIBUTING.md", "CHANGELOG.md"]:
         p = REPO / extra
         if p.is_file():
             target_files.append(p)
@@ -971,6 +971,7 @@ def main() -> None:
 
         spelling_targets = [
             REPO / "README.md",
+            REPO / "CHANGELOG.md",
             SKILLS_DIR / "README.md",
             SKILLS_DIR / "how-to-add-a-skill.md",
             SKILLS_DIR / "README-template.md",

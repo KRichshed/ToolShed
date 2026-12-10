@@ -13,7 +13,7 @@ Welcome to ToolShed. Everything here works for people starting out with AI, in a
 3. **Read the stories:** Visit [`notes/`](notes/) to see why each skill was made, how it was tested, and what changed along the way.
 4. **Learn how GitHub works:** Read our plain-English [GLOSSARY.md](GLOSSARY.md) to learn GitHub words with everyday pictures. Then see [How to add a skill](skills/how-to-add-a-skill.md) for quick setup steps.
 
-Need help or want to suggest an idea? Read [CONTRIBUTING.md](CONTRIBUTING.md) to ask questions without needing Git commands.
+Need help or want to suggest an idea? Read [CONTRIBUTING.md](CONTRIBUTING.md) to ask questions without needing Git commands. Want to see what changed or how the skills scored? Read [CHANGELOG.md](CHANGELOG.md) and the [v0.4.0 evaluation notes](notes/v0.4.0-evaluations.md).
 
 ## Why these skills exist
 
